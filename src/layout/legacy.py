@@ -1,5 +1,6 @@
 """Initial deterministic recursive layout; geometry only, no model mutation."""
 from collections import defaultdict
+from src.geometry import compartment_lines, text_width as svg_text_width, vertex_title
 from .legacy_routing import route, label_position, text_width
 
 def box(x,y,w,h):
@@ -14,9 +15,16 @@ def layout(model):
     def measure(v):
         if v["kind"] == "composite":
             sizes = [region_size(r) for r in v["regions"]]
-            return max([160, text_width(v.get("displayName",""))+32]+[w for w,h in sizes])+32, sum(h for w,h in sizes)+48
+            lines = compartment_lines(v) if v.get("internalTransitions") else []
+            body_width = max((svg_text_width(line, 9.5)+20 for line in lines), default=0)
+            return max([160, body_width, text_width(vertex_title(v))+32]+[w for w,h in sizes])+32, sum(h for w,h in sizes)+48+13*len(lines)
         if v["kind"] in ("pseudostate","final"):
             return 24,24
+        if v["kind"] == "submachine" or v.get("internalTransitions"):
+            lines = compartment_lines(v)
+            return (max(100, text_width(vertex_title(v))+24,
+                        max((svg_text_width(line, 9.5)+20 for line in lines), default=0)),
+                    max(48, 44+13*len(lines)))
         lines = [v.get("displayName","")]
         for k, val in v.get("behaviors",{}).items():
             lines.extend(k+": "+s for s in (val if isinstance(val,list) else [val]))
@@ -43,11 +51,13 @@ def layout(model):
             vw,vh=measure(v)
             vy=y+40
             n={"bounds":box(cx,vy,vw,vh)}
-            if v.get("displayName"):
+            if vertex_title(v):
                 n["labelBounds"]=box(cx+4,vy+4,vw-8,20)
             nodes[v["id"]]=n
             if v["kind"]=="composite":
                 ry=vy+32
+                if v.get("internalTransitions"):
+                    ry+=13*len(compartment_lines(v))
                 for i,child in enumerate(v["regions"]):
                     _,rh=region_size(child)
                     place_region(child,cx+16,ry,vw-32,rh,i>0)

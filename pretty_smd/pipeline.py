@@ -110,7 +110,8 @@ def prepare_model(document, *, input_format="auto", case=None, adapter=None, uml
         validate_model(document)
         model = deepcopy(document)
     vertices, _, _, edges = model_index(model)
-    if len(vertices) > max_vertices or len(edges) > max_edges:
+    transition_count = len(edges) + sum(len(vertex.get("internalTransitions", ())) for vertex in vertices.values())
+    if len(vertices) > max_vertices or transition_count > max_edges:
         raise InputError(f"Model exceeds {max_vertices} vertices or {max_edges} transitions.")
     warnings = validate_model(model, uml=uml) or ()
     return model, warnings
@@ -127,7 +128,7 @@ class GenerationResult:
 
 def generate(document, *, input_format="auto", case=None, adapter=None, options=None, algorithm="topology",
              uml=True, max_vertices=500, max_edges=2400, mode="balanced", timeout=None, allow_rotate=False,
-             progress=None, external_name=None, external_layout=None):
+             progress=None, external_name=None, external_layout=None, teacher=False):
     """Generate SVG, SMD, Layout Data and a quality report from the same model."""
     start = perf_counter()
     if progress is not None:
@@ -155,7 +156,7 @@ def generate(document, *, input_format="auto", case=None, adapter=None, options=
     started_render = perf_counter()
     if progress is not None:
         progress("render")
-    svg = render(model, geometry)
+    svg = render(model, geometry, teacher=teacher)
     render_ms = 1000 * (perf_counter() - started_render)
     if progress is not None:
         progress("quality")

@@ -1,6 +1,7 @@
 """Native acceptance vectors for the browser runtime regression."""
 
 import json
+from pathlib import Path
 import sys
 from time import perf_counter
 
@@ -10,6 +11,8 @@ from pretty_smd.stress import HOLDOUT_SEED, generated_case, holdout_cases
 
 
 def reference_vectors():
+    fixture = Path(__file__).resolve().parents[1] / "examples" / "submachine-internal.smd.json"
+    yield "submachine-internal", "topology", "balanced", json.loads(fixture.read_text(encoding="utf-8"))
     for name,model in (*cases(),*holdout_cases()):
         yield name,"topology","balanced",model
         if name in ("linear","resolvedBranch","nested","orthogonal","pseudostates"):

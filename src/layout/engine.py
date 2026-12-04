@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from itertools import pairwise
 import math
 
-from src.geometry import SIDES, behavior_lines, box, outline_boxes, point, rect, stroke_box, text_lines, text_width, transition_text
+from src.geometry import SIDES, box, compartment_lines, outline_boxes, point, rect, stroke_box, text_lines, text_width, transition_text, vertex_title
 
 from . import legacy, routing
 from .spatial import Occupancy, SpatialIndex
@@ -86,9 +86,9 @@ class _Placement:
         if vertex_id in self.vertex_sizes:
             return self.vertex_sizes[vertex_id]
         vertex = self.vertices[vertex_id]
-        name = vertex.get("displayName")
+        name = vertex_title(vertex)
         label_w, label_h = self.names[vertex_id] = _label_size(name) if name else (0, 0)
-        lines = self.behaviors[vertex_id] = behavior_lines(vertex)
+        lines = self.behaviors[vertex_id] = compartment_lines(vertex)
         behavior_w = max((text_width(line, 9.5) + 20 for line in lines), default=0)
         if vertex["kind"] == "composite":
             regions = [self.size_region(child, True) for child in vertex["regions"]]
@@ -99,7 +99,7 @@ class _Placement:
             else:
                 result = (max(180, behavior_w, label_w+30, sum(w for w, _ in regions)+28),
                           max(h for _, h in regions)+header+18)
-        elif vertex["kind"] == "state":
+        elif vertex["kind"] in ("state", "submachine"):
             result = max(100, label_w, behavior_w), max(48, label_h+16 + (len(lines)*13+14 if lines else 0))
         else:
             symbol = self.symbol_size(vertex)
@@ -214,7 +214,7 @@ class _Placement:
 
     def place_vertex(self, vertex_id, x, y, w, h, boundary=False):
         vertex = self.vertices[vertex_id]
-        name, kind = vertex.get("displayName"), vertex["kind"]
+        name, kind = vertex_title(vertex), vertex["kind"]
         if kind in ("pseudostate", "final"):
             glyph_w, glyph_h = self.symbol_size(vertex)
             bx, by = x + (w-glyph_w)/2, y

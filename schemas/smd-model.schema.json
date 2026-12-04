@@ -42,29 +42,60 @@
       "properties": {
         "id": { "$ref": "#/$defs/id" },
         "displayName": { "$ref": "#/$defs/displayName" },
-        "kind": { "enum": ["state", "composite", "pseudostate", "final"] },
+        "kind": { "enum": ["state", "composite", "submachine", "pseudostate", "final"] },
         "regions": { "$ref": "#/$defs/regions" },
         "pseudostateKind": {
           "enum": ["initial", "choice", "junction", "fork", "join", "shallowHistory", "deepHistory", "entryPoint", "exitPoint", "terminate"]
         },
-        "behaviors": { "$ref": "#/$defs/behaviors" }
+        "behaviors": { "$ref": "#/$defs/behaviors" },
+        "submachine": { "$ref": "#/$defs/submachineReference" },
+        "internalTransitions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/internalTransition" }
+        }
       },
       "oneOf": [
         {
-          "properties": { "kind": { "const": "state" }, "regions": false, "pseudostateKind": false }
+          "properties": { "kind": { "const": "state" }, "regions": false, "pseudostateKind": false, "submachine": false }
         },
         {
           "required": ["regions"],
-          "properties": { "kind": { "const": "composite" }, "pseudostateKind": false }
+          "properties": { "kind": { "const": "composite" }, "pseudostateKind": false, "submachine": false }
+        },
+        {
+          "required": ["submachine"],
+          "properties": { "kind": { "const": "submachine" }, "pseudostateKind": false, "regions": false }
         },
         {
           "required": ["pseudostateKind"],
-          "properties": { "kind": { "const": "pseudostate" }, "regions": false, "behaviors": false }
+          "properties": { "kind": { "const": "pseudostate" }, "regions": false, "behaviors": false, "submachine": false, "internalTransitions": false }
         },
         {
-          "properties": { "kind": { "const": "final" }, "pseudostateKind": false, "regions": false, "behaviors": false }
+          "properties": { "kind": { "const": "final" }, "pseudostateKind": false, "regions": false, "behaviors": false, "submachine": false, "internalTransitions": false }
         }
       ]
+    },
+    "submachineReference": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "displayName": { "$ref": "#/$defs/displayName" }
+      }
+    },
+    "internalTransition": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "triggers": { "$ref": "#/$defs/rawItems" },
+        "guard": { "$ref": "#/$defs/rawText" },
+        "effect": { "$ref": "#/$defs/rawText" },
+        "sourceText": { "$ref": "#/$defs/rawText" },
+        "sourceInteractionId": { "$ref": "#/$defs/id" }
+      }
     },
     "behaviors": {
       "type": "object",

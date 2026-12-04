@@ -11,7 +11,7 @@ from time import perf_counter
 
 from jsonschema import Draft202012Validator
 
-from src.geometry import SIDES, behavior_lines, box, rect, stroke_box, transition_text
+from src.geometry import SIDES, box, compartment_lines, rect, stroke_box, transition_text, vertex_title
 from src.model import validate_model
 from src.renderer.renderer import validate_pair
 
@@ -61,8 +61,8 @@ def _reframe(geometry):
 def _link_paths(model, geometry, affected, options, budget):
     placement = _Placement(model,options,PlacementProfile(),budget)
     placement.nodes,placement.regions = geometry["nodes"],geometry["regions"]
-    placement.behaviors = {k:behavior_lines(v) for k,v in placement.vertices.items()}
-    placement.names = {k:_label_size(v["displayName"]) if v.get("displayName") else (0,0)
+    placement.behaviors = {k:compartment_lines(v) for k,v in placement.vertices.items()}
+    placement.names = {k:_label_size(vertex_title(v)) if vertex_title(v) else (0,0)
                        for k,v in placement.vertices.items()}
     opposite = dict(zip(SIDES,("right","left","bottom","top"),strict=True))
     for key,vertex in placement.vertices.items():
