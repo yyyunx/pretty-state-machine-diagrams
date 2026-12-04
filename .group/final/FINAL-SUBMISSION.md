@@ -34,14 +34,14 @@ python -m pretty_smd generate examples/submachine-internal.smd.json --teacher --
 
 ## 已知限制與跨組交接
 
-- #15 等待 R/S 與受影響成員確認 Grammar、SMD 欄位及階層映射。#16 等待正式可執行 Converter 及核定案例。R 的固定快照仍屬暫定，S 的交付位置待取得。
-- #17 等待跨組確認尚未核定的 Golden Fixtures。#18 的原文定位使用 Mock source map，正式來源位置契約待確認。Submachine 跨機器展開及 ConnectionPointReference 同樣尚未支援。
+- #15 的明確 SMD 介面、#17 的本地 Golden 框架與 #18 的 Mock 雙向定位已驗收結案。#19、#20 維持關閉。移交保留原 Issue 的驗收條件與歷史。
+- Phase 2 — Cross-group Integration 包含 #16（正式 PA Converter，External Blocker）、#29（正式交接契約）、#30（四組 Pending Golden 的核定）與 #31（正式來源位置契約與驗收）。R 的固定快照仍屬暫定，S 的交付位置待取得。Submachine 跨機器展開及 ConnectionPointReference 尚未支援。
 - 其他組可先透過 `ResolvedModelAdapter` 交接已明確解析的 SMD，跑共用 Golden 並走分支與 PR。正式 PA 接入待核定版本與映射後，沿用 `ConverterAdapter` 和現有下游管線。協作確認以本人 groupctl 紀錄為準。
 
-[開發流程](../../docs/BASE_REPOSITORY.md) · [契約](../../docs/SHARED_CONTRACT.md) · [Converter 狀態](../../docs/CONVERTER_STATUS.md) · [#15](https://github.com/yyyunx/pretty-state-machine-diagrams/issues/15) · [#16](https://github.com/yyyunx/pretty-state-machine-diagrams/issues/16) · [#17](https://github.com/yyyunx/pretty-state-machine-diagrams/issues/17) · [#18](https://github.com/yyyunx/pretty-state-machine-diagrams/issues/18)
+[開發流程](../../docs/BASE_REPOSITORY.md) · [契約](../../docs/SHARED_CONTRACT.md) · [Converter 狀態](../../docs/CONVERTER_STATUS.md) · [#16](https://github.com/yyyunx/pretty-state-machine-diagrams/issues/16) · [#29](https://github.com/yyyunx/pretty-state-machine-diagrams/issues/29) · [#30](https://github.com/yyyunx/pretty-state-machine-diagrams/issues/30) · [#31](https://github.com/yyyunx/pretty-state-machine-diagrams/issues/31)
 
 ## 文件版本與簽認
 
 README 指向的 `FINAL_INTEGRATION.md` 中，#5–#7 合併順序及首次 Pages 設定為歷史紀錄。架構文件的早期階段計畫與需求文件末段的兩組 Mock 是原始驗收範圍。評估文件前段的舊 F 基線及 Pages run 也用於歷史比較。本次驗收以所列凍結 SHA、兩個 main CI runs、需求追溯表及 Competitive Base 評估段落為準。
 
-groupctl 候選 `E-20261204T154510Z-yyyunx-e6f1e1c970` 綁定上述 SHA。報告 SHA-256 為 `77497f3bf5a5688f7005deba6d12b18286aad74c34b38cddeed079b9e7b6d4e2`，待本人簽認。main 維持 1 位核准及 13 個必要 CI，發布證據走本人分支。[候選報告](candidate.md) · [驗收證據](competitive-evidence.json)
+groupctl 候選 `E-20261204T154510Z-yyyunx-e6f1e1c970` 綁定上述 SHA。本人的 FINAL 已記錄於 `E-20261204T175515Z-yyyunx-8fb4e3d68e`，狀態為含已知限制交付。原簽認報告與驗收證據是發布當時的快照，本摘要提供後續 Issue 結案與移交的最新狀態。main 維持 1 位核准及 13 個必要 CI。[已簽認報告](final_report.md) · [FINAL 紀錄](final.json) · [驗收證據](competitive-evidence.json)
