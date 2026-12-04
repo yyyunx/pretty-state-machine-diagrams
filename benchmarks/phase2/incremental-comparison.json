@@ -1,0 +1,74 @@
+[
+  {
+    "case": "linear",
+    "scenario": "rename one state in a saved layout translated by (100,80)",
+    "full_median_ms": 18.879,
+    "incremental_median_ms": 76.53,
+    "full_node_displacement": 512.25,
+    "incremental_node_displacement": 0.0,
+    "affected_edges": 2,
+    "total_edges": 3,
+    "fallback": false,
+    "locked_id": "vertex-1",
+    "full_quality": {
+      "node_overlaps": 0,
+      "disconnected_anchors": 0,
+      "edge_node_intersections": 0,
+      "broken_paths": 0
+    },
+    "incremental_quality": {
+      "node_overlaps": 0,
+      "disconnected_anchors": 0,
+      "edge_node_intersections": 0,
+      "broken_paths": 0
+    }
+  },
+  {
+    "case": "nested",
+    "scenario": "rename one state in a saved layout translated by (100,80)",
+    "full_median_ms": 68.995,
+    "incremental_median_ms": 153.998,
+    "full_node_displacement": 1664.812,
+    "incremental_node_displacement": 0.0,
+    "affected_edges": 3,
+    "total_edges": 12,
+    "fallback": false,
+    "locked_id": "vertex-1",
+    "full_quality": {
+      "node_overlaps": 0,
+      "disconnected_anchors": 0,
+      "edge_node_intersections": 0,
+      "broken_paths": 0
+    },
+    "incremental_quality": {
+      "node_overlaps": 0,
+      "disconnected_anchors": 0,
+      "edge_node_intersections": 0,
+      "broken_paths": 0
+    }
+  },
+  {
+    "case": "orthogonal",
+    "scenario": "rename one state in a saved layout translated by (100,80)",
+    "full_median_ms": 71.163,
+    "incremental_median_ms": 145.428,
+    "full_node_displacement": 1408.687,
+    "incremental_node_displacement": 0.0,
+    "affected_edges": 2,
+    "total_edges": 10,
+    "fallback": false,
+    "locked_id": "vertex-1",
+    "full_quality": {
+      "node_overlaps": 0,
+      "disconnected_anchors": 0,
+      "edge_node_intersections": 0,
+      "broken_paths": 0
+    },
+    "incremental_quality": {
+      "node_overlaps": 0,
+      "disconnected_anchors": 0,
+      "edge_node_intersections": 0,
+      "broken_paths": 0
+    }
+  }
+]

@@ -7,6 +7,7 @@ from src.layout.hybrid import analyze_graph, optimize_hybrid
 from src.layout.engine import LayoutOptions
 from src.model import ConverterAdapter, MockConverterAdapter
 from src.renderer import render
+from .incremental import update_model
 
 __version__ = "0.3.0"
 
@@ -15,4 +16,5 @@ __all__ = [
     "MockConverterAdapter", "generate", "load_json", "prepare_model", "render",
     "BudgetExceeded", "OptimizationResult", "optimize",
     "analyze_graph", "optimize_hybrid",
+    "update_model",
 ]

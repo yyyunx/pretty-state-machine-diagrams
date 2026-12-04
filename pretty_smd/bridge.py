@@ -84,7 +84,7 @@ def _edit_action(action, request, parsed, limits, timeout):
 def request_action(action, request, *, timeout=10.0, max_vertices=500, max_edges=1200, progress=None, adapter=None):
     if not isinstance(request,dict):
         raise InputError("A JSON request object is required.")
-    if action not in ("format","validate","generate","render","elk-input","edit","collapse","workspace","transaction","delete-preview"):
+    if action not in ("format","validate","generate","render","elk-input","edit","collapse","workspace","transaction","delete-preview","incremental"):
         raise InputError("Unknown browser operation.")
     source = request.get("source")
     if not isinstance(source,str):
@@ -100,6 +100,11 @@ def request_action(action, request, *, timeout=10.0, max_vertices=500, max_edges
         return {"formatted":json.dumps(parsed,ensure_ascii=False,indent=2,allow_nan=False),
                 "diagnostics":[]}
     limits = dict(max_vertices=max_vertices,max_edges=max_edges)
+    if action=="incremental":
+        from .incremental import update_model
+        model,_ = prepare_model(parsed,input_format="smd",**limits)
+        return update_model(request.get("previousModel"),request.get("layout"),model,
+                            locked=request.get("locked"),options=options_from(request),timeout=timeout)
     if action=="render":
         model,_ = prepare_model(parsed,input_format="smd",uml=False,**limits)
         return {"svg":render(model,request.get("layout"),teacher=True),"diagnostics":[]}

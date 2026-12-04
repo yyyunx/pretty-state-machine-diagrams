@@ -131,7 +131,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self._local():
             return
         action = self.path.removeprefix("/api/")
-        if action not in ("generate","render","format","validate","edit","collapse","workspace","transaction","delete-preview") or not self.path.startswith("/api/"):
+        if action not in ("generate","render","format","validate","edit","collapse","workspace","transaction","delete-preview","incremental") or not self.path.startswith("/api/"):
             self._error(404, "Resource not found.")
             return
         if self.headers.get_content_type() != "application/json" or self.headers.get("Transfer-Encoding"):
