@@ -1,0 +1,312 @@
+{
+  "input": {
+    "kind": "resolvedBehavior",
+    "id": "parallel-workflow",
+    "displayName": "Parallel workflow",
+    "regions": [
+      {
+        "body": [
+          {
+            "kind": "sequence",
+            "parts": [
+              {
+                "kind": "pseudostate",
+                "pseudostateKind": "initial"
+              },
+              {
+                "kind": "state",
+                "displayName": "Waiting"
+              },
+              {
+                "kind": "pseudostate",
+                "pseudostateKind": "fork",
+                "key": "fork"
+              }
+            ],
+            "connect": [
+              {},
+              {
+                "triggers": [
+                  "begin"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "composite",
+            "displayName": "Operating",
+            "regions": [
+              {
+                "body": [
+                  {
+                    "kind": "sequence",
+                    "parts": [
+                      {
+                        "kind": "state",
+                        "displayName": "Collecting",
+                        "key": "collect"
+                      },
+                      {
+                        "kind": "state",
+                        "displayName": "Collected",
+                        "key": "collected"
+                      }
+                    ],
+                    "connect": [
+                      {
+                        "triggers": [
+                          "collected"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "displayName": "Monitoring",
+                "body": [
+                  {
+                    "kind": "sequence",
+                    "parts": [
+                      {
+                        "kind": "state",
+                        "key": "monitor",
+                        "behaviors": {
+                          "do": [
+                            "monitor()"
+                          ]
+                        }
+                      },
+                      {
+                        "kind": "state",
+                        "displayName": "Monitored",
+                        "key": "monitored"
+                      }
+                    ],
+                    "connect": [
+                      {
+                        "triggers": [
+                          "monitored"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "sequence",
+            "parts": [
+              {
+                "kind": "pseudostate",
+                "pseudostateKind": "join",
+                "key": "join"
+              },
+              {
+                "kind": "state",
+                "displayName": "Ready",
+                "key": "ready"
+              },
+              {
+                "kind": "reference",
+                "target": "finished"
+              }
+            ],
+            "connect": [
+              {},
+              {
+                "triggers": [
+                  "finish"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "final",
+            "key": "finished"
+          }
+        ],
+        "links": [
+          {
+            "from": "fork",
+            "to": "collect",
+            "interaction": {}
+          },
+          {
+            "from": "fork",
+            "to": "monitor",
+            "interaction": {}
+          },
+          {
+            "from": "collected",
+            "to": "join",
+            "interaction": {}
+          },
+          {
+            "from": "monitored",
+            "to": "join",
+            "interaction": {}
+          }
+        ]
+      }
+    ]
+  },
+  "expectedModel": {
+    "displayName": "Parallel workflow",
+    "id": "parallel-workflow",
+    "regions": [
+      {
+        "id": "region-1",
+        "transitions": [
+          {
+            "id": "transition-3",
+            "sourceId": "vertex-1",
+            "targetId": "vertex-2"
+          },
+          {
+            "id": "transition-4",
+            "sourceId": "vertex-2",
+            "targetId": "vertex-3",
+            "triggers": [
+              "begin"
+            ]
+          },
+          {
+            "id": "transition-5",
+            "sourceId": "vertex-9",
+            "targetId": "vertex-10"
+          },
+          {
+            "id": "transition-6",
+            "sourceId": "vertex-10",
+            "targetId": "vertex-11",
+            "triggers": [
+              "finish"
+            ]
+          },
+          {
+            "id": "transition-7",
+            "sourceId": "vertex-3",
+            "targetId": "vertex-5"
+          },
+          {
+            "id": "transition-8",
+            "sourceId": "vertex-3",
+            "targetId": "vertex-7"
+          },
+          {
+            "id": "transition-9",
+            "sourceId": "vertex-6",
+            "targetId": "vertex-9"
+          },
+          {
+            "id": "transition-10",
+            "sourceId": "vertex-8",
+            "targetId": "vertex-9"
+          }
+        ],
+        "vertices": [
+          {
+            "id": "vertex-1",
+            "kind": "pseudostate",
+            "pseudostateKind": "initial"
+          },
+          {
+            "displayName": "Waiting",
+            "id": "vertex-2",
+            "kind": "state"
+          },
+          {
+            "id": "vertex-3",
+            "kind": "pseudostate",
+            "pseudostateKind": "fork"
+          },
+          {
+            "displayName": "Operating",
+            "id": "vertex-4",
+            "kind": "composite",
+            "regions": [
+              {
+                "id": "region-2",
+                "transitions": [
+                  {
+                    "id": "transition-1",
+                    "sourceId": "vertex-5",
+                    "targetId": "vertex-6",
+                    "triggers": [
+                      "collected"
+                    ]
+                  }
+                ],
+                "vertices": [
+                  {
+                    "displayName": "Collecting",
+                    "id": "vertex-5",
+                    "kind": "state"
+                  },
+                  {
+                    "displayName": "Collected",
+                    "id": "vertex-6",
+                    "kind": "state"
+                  }
+                ]
+              },
+              {
+                "displayName": "Monitoring",
+                "id": "region-3",
+                "transitions": [
+                  {
+                    "id": "transition-2",
+                    "sourceId": "vertex-7",
+                    "targetId": "vertex-8",
+                    "triggers": [
+                      "monitored"
+                    ]
+                  }
+                ],
+                "vertices": [
+                  {
+                    "behaviors": {
+                      "do": [
+                        "monitor()"
+                      ]
+                    },
+                    "id": "vertex-7",
+                    "kind": "state"
+                  },
+                  {
+                    "displayName": "Monitored",
+                    "id": "vertex-8",
+                    "kind": "state"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "vertex-9",
+            "kind": "pseudostate",
+            "pseudostateKind": "join"
+          },
+          {
+            "displayName": "Ready",
+            "id": "vertex-10",
+            "kind": "state"
+          },
+          {
+            "id": "vertex-11",
+            "kind": "final"
+          }
+        ]
+      }
+    ],
+    "schemaVersion": "0.1.0-draft"
+  },
+  "requiredText": [
+    "Operating",
+    "Monitoring",
+    "Collected",
+    "Monitored"
+  ]
+}

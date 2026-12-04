@@ -1,5 +1,7 @@
 # 共用 JSON 介面草案
 
+跨組平行開發請先閱讀 [交接契約提案與共同測試](SHARED_CONTRACT.md)，其中列出固定基線、可重跑案例及待本人確認的項目（#15、#17）。
+
 Schema 採 JSON Schema Draft 2020-12。資料使用 UTF-8，版本欄位為 `0.1.0-draft`。這份契約可用來開發 Mock 和測試，仍需三位成員確認。
 
 ## SMD Model

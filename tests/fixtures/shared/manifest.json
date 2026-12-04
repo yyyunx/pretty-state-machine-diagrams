@@ -1,0 +1,179 @@
+{
+  "manifestVersion": 1,
+  "contractStatus": "proposal-awaiting-cross-group-confirmation",
+  "cases": [
+    {
+      "id": "linear",
+      "status": "mock-regression",
+      "schemaVersion": "0.1.0-draft",
+      "grammarVersion": null,
+      "file": "linear.json",
+      "sha256": "53520a2fc8d2cb027c0759d4c9cfed0ecb5d990e1a3196622d764db52cd99a35",
+      "layoutOptions": {
+        "direction": "horizontal"
+      },
+      "source": {
+        "repository": "yyyunx/pretty-state-machine-diagrams",
+        "commit": "c0055fe9b66512c3e4d85f4d868633733a26afe8",
+        "inputPath": "tests/model/cases/mock-converter-p1.json",
+        "inputKey": "linear",
+        "expectedPath": "src/model/generated/linear.smd.json"
+      },
+      "review": {
+        "baseline": "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/1",
+        "sharedContract": "pending",
+        "tracking": [
+          "#15",
+          "#17"
+        ]
+      }
+    },
+    {
+      "id": "resolvedBranch",
+      "status": "mock-regression",
+      "schemaVersion": "0.1.0-draft",
+      "grammarVersion": null,
+      "file": "resolvedBranch.json",
+      "sha256": "054616a0363b1a640c7d2c77f0b6ae9bc140bf6ee0d7add5125333566c57e9ca",
+      "layoutOptions": {
+        "direction": "horizontal"
+      },
+      "source": {
+        "repository": "yyyunx/pretty-state-machine-diagrams",
+        "commit": "c0055fe9b66512c3e4d85f4d868633733a26afe8",
+        "inputPath": "tests/model/cases/mock-converter-p1.json",
+        "inputKey": "resolvedBranch",
+        "expectedPath": "src/model/generated/resolvedBranch.smd.json"
+      },
+      "review": {
+        "baseline": "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/1",
+        "sharedContract": "pending",
+        "tracking": [
+          "#15",
+          "#17"
+        ]
+      }
+    },
+    {
+      "id": "nested",
+      "status": "mock-regression",
+      "schemaVersion": "0.1.0-draft",
+      "grammarVersion": null,
+      "file": "nested.json",
+      "sha256": "0f964e9afe94850fcf7f3231aa64b799e07dcf2616aca5f22de6f8a37f1c2c40",
+      "layoutOptions": {
+        "direction": "horizontal"
+      },
+      "source": {
+        "repository": "yyyunx/pretty-state-machine-diagrams",
+        "commit": "c0055fe9b66512c3e4d85f4d868633733a26afe8",
+        "inputPath": "tests/model/cases/mock-converter-p2.json",
+        "inputKey": "nested",
+        "expectedPath": "src/model/generated/nested.smd.json"
+      },
+      "review": {
+        "baseline": "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/1",
+        "sharedContract": "pending",
+        "tracking": [
+          "#15",
+          "#17"
+        ]
+      }
+    },
+    {
+      "id": "orthogonal",
+      "status": "mock-regression",
+      "schemaVersion": "0.1.0-draft",
+      "grammarVersion": null,
+      "file": "orthogonal.json",
+      "sha256": "1616f7cad4151155fa1f64a695998f353f3d457c951ff094c8de61fbff4251c7",
+      "layoutOptions": {
+        "direction": "horizontal"
+      },
+      "source": {
+        "repository": "yyyunx/pretty-state-machine-diagrams",
+        "commit": "c0055fe9b66512c3e4d85f4d868633733a26afe8",
+        "inputPath": "tests/model/cases/mock-converter-p2.json",
+        "inputKey": "orthogonal",
+        "expectedPath": "src/model/generated/orthogonal.smd.json"
+      },
+      "review": {
+        "baseline": "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/1",
+        "sharedContract": "pending",
+        "tracking": [
+          "#15",
+          "#17"
+        ]
+      }
+    },
+    {
+      "id": "unresolved-mock",
+      "status": "mock-diagnostic",
+      "file": "unresolved-mock.json",
+      "sha256": "80b5c6d6acad994eccbbe642f2cdf3f6b27ef242e56a8250d2c43ead47f3491e",
+      "schemaVersion": "0.1.0-draft",
+      "grammarVersion": null,
+      "source": {
+        "repository": "yyyunx/pretty-state-machine-diagrams",
+        "commit": "c0055fe9b66512c3e4d85f4d868633733a26afe8",
+        "path": "src/model/adapter.py",
+        "contract": "Existing unresolved Mock diagnostic"
+      },
+      "review": {
+        "sharedContract": "pending",
+        "tracking": [
+          "#15",
+          "#17"
+        ]
+      }
+    },
+    {
+      "id": "pa-loop",
+      "status": "pending",
+      "sourceText": "(loop(0, 2)[g]: i1 . C) >> (i2 . ◉)",
+      "owner": "teacher + R/S",
+      "reason": "Grammar, loop bounds and continuation semantics require confirmed examples.",
+      "grammarVersion": null,
+      "tracking": [
+        "#15",
+        "#17"
+      ]
+    },
+    {
+      "id": "pa-ref",
+      "status": "pending",
+      "sourceText": "ref A",
+      "owner": "teacher + R/S + F Semantic Model",
+      "reason": "Reference scope, recursion and submachine classification require confirmation.",
+      "grammarVersion": null,
+      "tracking": [
+        "#15",
+        "#17"
+      ]
+    },
+    {
+      "id": "invalid-pa",
+      "status": "pending",
+      "sourceText": "System = i1 .",
+      "owner": "R/S",
+      "reason": "Parser diagnostics and source-span conventions require an official executable release.",
+      "grammarVersion": null,
+      "tracking": [
+        "#15",
+        "#17"
+      ]
+    },
+    {
+      "id": "submachine-internal",
+      "status": "pending",
+      "sourceText": null,
+      "owner": "F + affected groups",
+      "reason": "PR #12 local UML support is integrated; cross-group schema and adapter mapping still require affected-member confirmation.",
+      "grammarVersion": null,
+      "tracking": [
+        "#15",
+        "#17"
+      ]
+    }
+  ]
+}

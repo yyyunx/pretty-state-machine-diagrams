@@ -1,5 +1,7 @@
 # R、S 組 Converter 交接提問單
 
+#15、#17 的固定 Mock 基線、測試命令與待確認欄位見 [跨組契約提案](../../docs/SHARED_CONTRACT.md)。正式 Converter 交付與 PA 語意仍待來源組別及老師確認。
+
 供老師及 R、S 組逐項確認。下列是 Group F 產生狀態機圖所需的最小資訊，外部資料格式與 Grammar 語意仍待答覆。
 
 **External Blocker（2026-12-04）**。R 的 main `88505d7` 只有前端與型別骨架。協作分支 `4e7d3d4` 已有暫定 parser、AST、語意 IR 與轉換測試，31 項通過。其公開工作流產出 PA 方程式，語意狀態仍可能是 `not_checked`。尚缺能把明確 State、Region、名稱、連線端點與原始互動對接 F 組的已核定介面。S 組指定網址回應 GitHub 404，需有效存取權或新版網址。CLI 和 Web 使用 SMD 或已解析 Mock JSON，Python SDK 保留 Adapter 注入。 [R main](https://github.com/noobist-saiko/process-algebra-converter/tree/88505d7abfddae5981c68cf1fb9374027aa04a82) · [R 協作分支 Grammar](https://github.com/noobist-saiko/process-algebra-converter/blob/4e7d3d4895cffc96cd74bfe0272bfb7722f61102/docs/grammar.md) · [Python SDK](../../docs/API.md)

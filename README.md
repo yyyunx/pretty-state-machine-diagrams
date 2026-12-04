@@ -2,6 +2,17 @@
 
 國立中山大學（NSYSU）課程專案，Group F。工具從結構化模型生成 UML 狀態機圖，保留原始命名、行為、階層及轉移，並提供可重現的自動排版與品質評估。
 
+本專案已選為跨組共同 [Base Repository](https://github.com/yyyunx/pretty-state-machine-diagrams)。其他組請從最新 main 建立自己的 feature 分支，依 [加入與開發流程](docs/BASE_REPOSITORY.md)、[AGENTS.md](AGENTS.md) 及 [groupctl 協作規範](docs/COLLABORATION.md) 提交 PR。
+
+[共用介面](docs/INTERFACE.md) · [跨組契約提案與待確認項目](docs/SHARED_CONTRACT.md) · [Converter 交接](src/model/CONVERTER_HANDOFF.md) · [Schema](schemas/)
+
+共同驗收可用下列命令，fixture manifest 保留固定來源與待確認狀態。Issue #15、#17 的跨組介面及 PA 語意確認持續開放。
+
+~~~sh
+python -m tests.integration.golden --output integration-output/shared
+python -m unittest discover -s tests -v
+~~~
+
 ![由 Python 管線生成的正交區域與 Fork／Join](benchmarks/after/orthogonal.svg)
 
 ## 快速開始
