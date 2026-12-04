@@ -8,8 +8,9 @@ def main() -> None:
     parser.add_argument("model", help="SMD Model JSON path")
     parser.add_argument("layout", help="Layout Data JSON path")
     parser.add_argument("output", help="Output SVG path")
+    parser.add_argument("--teacher", action="store_true", help="Export a static, black-on-white SVG.")
     args = parser.parse_args()
-    print(render_files(args.model, args.layout, args.output))
+    print(render_files(args.model, args.layout, args.output, teacher=args.teacher))
 
 
 if __name__ == "__main__":

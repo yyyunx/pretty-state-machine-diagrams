@@ -57,6 +57,7 @@ def main(argv=None):
     make.add_argument("--smd-output", type=Path)
     make.add_argument("--layout-output", type=Path)
     make.add_argument("--quality-output", type=Path)
+    make.add_argument("--teacher", action="store_true", help="Export a static, black-on-white SVG.")
     make.add_argument("--direction", choices=("horizontal", "vertical"), default="horizontal")
     make.add_argument("--algorithm", choices=("topology","legacy","advanced","hybrid"), default="topology")
     make.add_argument("--dot",help="Optional dot executable for a Hybrid candidate.")
@@ -113,7 +114,7 @@ def main(argv=None):
                         raise InputError("Graphviz failed or exceeded its time budget.") from error
             result = generate(
                 source, options=LayoutOptions(direction=args.direction, **dict(args.set)), algorithm=args.algorithm,
-                mode=args.mode, timeout=args.timeout, allow_rotate=args.allow_rotate,
+                mode=args.mode, timeout=args.timeout, allow_rotate=args.allow_rotate, teacher=args.teacher,
                 external_name="graphviz" if external is not None else None,external_layout=external,
                 **options,
             )

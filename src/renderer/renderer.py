@@ -12,7 +12,10 @@ from numbers import Real
 from pathlib import Path
 from typing import Any
 
-from src.geometry import bar_bounds, behavior_lines, corner_radius, text_lines, text_width, transition_text
+from src.geometry import (
+    bar_bounds, behavior_lines, corner_radius, internal_transition_lines, text_lines,
+    text_width, transition_text, vertex_title,
+)
 
 
 class RenderError(ValueError):
@@ -64,6 +67,8 @@ def _index_model(model: dict) -> tuple[dict, dict, dict]:
         for vertex in region.get("vertices", []):
             unique(vertex.get("id"), "vertex")
             vertices[vertex["id"]] = vertex
+            for transition in vertex.get("internalTransitions", []):
+                unique(transition.get("id"), "internal transition")
             if vertex.get("kind") == "composite":
                 for child in vertex.get("regions", []):
                     visit_region(child)
@@ -135,10 +140,14 @@ def validate_pair(model: dict, layout: dict) -> None:
 
 
 class _SVG:
-    def __init__(self, model: dict, layout: dict):
+    def __init__(self, model: dict, layout: dict, *, teacher: bool):
         self.model, self.layout = model, layout
         self.vertices, self.regions, self.transitions = _index_model(model)
         self.out: list[str] = []
+        self.teacher = teacher
+
+    def ink(self, color: str) -> str:
+        return "#000" if self.teacher and color.startswith("#") else color
 
     def add(self, value: str) -> None:
         self.out.append(value)
@@ -147,19 +156,19 @@ class _SVG:
              fill: str = "white", stroke: str = "#20252b", sw: float = 1.5,
              dash: str | None = None) -> None:
         d = f' stroke-dasharray="{dash}"' if dash else ""
-        self.add(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{rx:g}" fill="{fill}" stroke="{stroke}" stroke-width="{sw:g}"{d}/>')
+        self.add(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{rx:g}" fill="{self.ink(fill)}" stroke="{self.ink(stroke)}" stroke-width="{sw:g}"{d}/>')
 
     def line(self, x1: float, y1: float, x2: float, y2: float, *,
              stroke: str = "#303840", sw: float = 1.4, dash: str | None = None) -> None:
         d = f' stroke-dasharray="{dash}"' if dash else ""
-        self.add(f'<line x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}" stroke="{stroke}" stroke-width="{sw:g}"{d}/>')
+        self.add(f'<line x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}" stroke="{self.ink(stroke)}" stroke-width="{sw:g}"{d}/>')
 
     def text(self, x: float, y: float, value: str, *, size: float = 12,
              anchor: str = "middle", weight: str = "normal", color: str = "#20252b") -> None:
-        self.add(f'<text x="{x:g}" y="{y:g}" text-anchor="{anchor}" font-family="Inter,Segoe UI,Noto Sans TC,sans-serif" font-size="{size:g}" font-weight="{weight}" fill="{color}">{_esc(value)}</text>')
+        self.add(f'<text x="{x:g}" y="{y:g}" text-anchor="{anchor}" font-family="Inter,Segoe UI,Noto Sans TC,sans-serif" font-size="{size:g}" font-weight="{weight}" fill="{self.ink(color)}">{_esc(value)}</text>')
 
     def multiline(self, x, y, lines, *, size=11, anchor="middle", line_height=14):
-        self.add(f'<text xml:space="preserve" x="{x:g}" y="{y:g}" text-anchor="{anchor}" font-family="Inter,Segoe UI,Noto Sans TC,sans-serif" font-size="{size:g}" fill="#303840">')
+        self.add(f'<text xml:space="preserve" x="{x:g}" y="{y:g}" text-anchor="{anchor}" font-family="Inter,Segoe UI,Noto Sans TC,sans-serif" font-size="{size:g}" fill="{self.ink("#303840")}">')
         for index, line in enumerate(lines):
             self.add(f'<tspan x="{x:g}" dy="{0 if index == 0 else line_height:g}">{_esc(line)}</tspan>')
         self.add("</text>")
@@ -195,10 +204,11 @@ class _SVG:
             self.add("</g>")
 
     def edge_paths(self):
+        focus = '' if self.teacher else ' tabindex="0"'
         for edge_id in self.transitions:
             points = self.layout["edges"][edge_id]["points"]
             coords = " ".join(f'{float(p["x"]):g},{float(p["y"]):g}' for p in points)
-            self.add(f'<polyline data-edge-id="{_esc(edge_id)}" tabindex="0" points="{coords}" fill="none" stroke="#303840" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>')
+            self.add(f'<polyline data-edge-id="{_esc(edge_id)}"{focus} points="{coords}" fill="none" stroke="{self.ink("#303840")}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>')
 
     def edge_labels(self):
         for edge_id, edge in self.transitions.items():
@@ -220,16 +230,17 @@ class _SVG:
             self.add("</g>")
 
     def node_symbols(self):
+        focus = '' if self.teacher else ' tabindex="0"'
         for vertex_id, vertex in self.vertices.items():
             bounds = self.layout["nodes"][vertex_id]["bounds"]
             x, y, w, h = _box(bounds, f"node {vertex_id}")
             cx, cy = x + w/2, y + h/2
             kind = vertex.get("pseudostateKind", vertex["kind"])
-            self.add(f'<g data-node-id="{_esc(vertex_id)}" data-kind="{_esc(kind)}" tabindex="0">')
-            if kind == "state":
+            self.add(f'<g data-node-id="{_esc(vertex_id)}" data-kind="{_esc(kind)}"{focus}>')
+            if kind in ("state", "submachine"):
                 self.rect(x, y, w, h, rx=corner_radius(bounds))
             elif kind == "choice":
-                self.add(f'<path d="M {cx:g} {y:g} L {x+w:g} {cy:g} L {cx:g} {y+h:g} L {x:g} {cy:g} Z" fill="white" stroke="#20252b" stroke-width="1.5"/>')
+                self.add(f'<path d="M {cx:g} {y:g} L {x+w:g} {cy:g} L {cx:g} {y+h:g} L {x:g} {cy:g} Z" fill="white" stroke="{self.ink("#20252b")}" stroke-width="1.5"/>')
             elif kind in ("fork", "join"):
                 self.rect(*_box(bar_bounds(bounds), f"{kind} bar"), fill="#20252b", sw=0)
             elif kind != "composite":
@@ -247,21 +258,22 @@ class _SVG:
                     self.line(cx+offset, cy-offset, cx-offset, cy+offset, sw=1.8)
                 if kind in ("shallowHistory", "deepHistory"):
                     self.text(cx, cy + 4, "H" if kind == "shallowHistory" else "H*", size=11, weight="600")
-            if kind == "composite":
+            if kind == "composite" and not self.teacher:
                 # The fill is on the bottom layer. A transparent outline is selectable.
                 self.rect(x, y, w, h, rx=corner_radius(bounds, True), fill="none", stroke="transparent", sw=6)
             self.add("</g>")
 
     def circle(self, x, y, radius, fill):
-        self.add(f'<circle cx="{x:g}" cy="{y:g}" r="{radius:g}" fill="{fill}" stroke="#20252b" stroke-width="1.5"/>')
+        self.add(f'<circle cx="{x:g}" cy="{y:g}" r="{radius:g}" fill="{self.ink(fill)}" stroke="{self.ink("#20252b")}" stroke-width="1.5"/>')
 
     def node_labels(self):
         for vertex_id, vertex in self.vertices.items():
             placement = self.layout["nodes"][vertex_id]
             x, y, w, h = _box(placement["bounds"], f"node {vertex_id}")
-            kind, name = vertex["kind"], vertex.get("displayName")
+            kind, name = vertex["kind"], vertex_title(vertex)
             lines = behavior_lines(vertex)
-            if not name and not lines:
+            internal = internal_transition_lines(vertex)
+            if not name and not lines and not internal:
                 continue
             self.add(f'<g data-node-label-id="{_esc(vertex_id)}">')
             if name:
@@ -279,7 +291,7 @@ class _SVG:
                 if kind in ("composite", "pseudostate", "final"):
                     self.rect(lx, ly, lw, lh, fill="white", stroke="none", sw=0)
                 self.multiline(lx+lw/2, ly+13, text_lines(name), size=12)
-            if lines:
+            if lines or internal:
                 heading = 28 + max(0, len(text_lines(name)) - 1) * 14 if name else 8
                 if kind == "composite":
                     heading = 17
@@ -287,6 +299,14 @@ class _SVG:
                 self.line(x+1, divider, x+w-1, divider, stroke="#9aa2aa", sw=1)
                 for index, line in enumerate(lines):
                     self.text(x+8, divider+14+index*13, line, size=9.5, anchor="start")
+                if internal:
+                    if lines:
+                        self.line(x+1, divider+len(lines)*13+4, x+w-1, divider+len(lines)*13+4,
+                                  stroke="#9aa2aa", sw=1)
+                    self.add('<g data-compartment="internal-transitions">')
+                    for index, line in enumerate(internal, start=len(lines)):
+                        self.text(x+8, divider+14+index*13, line, size=9.5, anchor="start")
+                    self.add("</g>")
             self.add("</g>")
 
     def build(self) -> str:
@@ -295,8 +315,11 @@ class _SVG:
         self.add('<?xml version="1.0" encoding="UTF-8"?>')
         self.add(f'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UML State Machine Diagram" viewBox="{vx:g} {vy:g} {vw:g} {vh:g}" width="{vw:g}" height="{vh:g}">')
         self.add('<title>UML State Machine Diagram</title><desc>Generated from an SMD model and layout data.</desc>')
-        self.add('<defs><marker id="arrow" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L9,3.5 L0,7 Z" fill="#303840"/></marker></defs>')
-        self.add('<rect x="0" y="0" width="100%" height="100%" fill="white"/>')
+        self.add(f'<defs><marker id="arrow" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L9,3.5 L0,7 Z" fill="{self.ink("#303840")}"/></marker></defs>')
+        if self.teacher:
+            self.rect(vx, vy, vw, vh, stroke="none", sw=0)
+        else:
+            self.add('<rect x="0" y="0" width="100%" height="100%" fill="white"/>')
         for name, draw in (
             ("containers", self.composite_backgrounds),
             ("regions", self.region_lines),
@@ -313,17 +336,18 @@ class _SVG:
         return "\n".join(self.out)
 
 
-def render(model: dict, layout: dict) -> str:
+def render(model: dict, layout: dict, *, teacher: bool = False) -> str:
     """Render a complete, standalone SVG string from a paired model and layout."""
-    return _SVG(model, layout).build()
+    return _SVG(model, layout, teacher=teacher).build()
 
 
-def render_files(model_path: str | Path, layout_path: str | Path, output_path: str | Path) -> Path:
+def render_files(model_path: str | Path, layout_path: str | Path, output_path: str | Path,
+                 *, teacher: bool = False) -> Path:
     """Render JSON files to an SVG file and return its path."""
     model = json.loads(Path(model_path).read_text(encoding="utf-8"))
     layout = json.loads(Path(layout_path).read_text(encoding="utf-8"))
-    svg = render(model, layout)
+    svg = render(model, layout, teacher=teacher)
     destination = Path(output_path)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(svg, encoding="utf-8")
+    destination.write_bytes(svg.encode("utf-8"))
     return destination

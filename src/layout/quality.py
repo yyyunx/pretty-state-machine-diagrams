@@ -3,7 +3,7 @@
 from itertools import combinations, pairwise
 import math
 
-from src.geometry import bar_bounds, corner_radius, outline_boxes, rect, stroke_box, symbol
+from src.geometry import BOX_STATES, bar_bounds, corner_radius, outline_boxes, rect, stroke_box, symbol
 from .routing import EPSILON, overlap
 from .spatial import SpatialIndex, segment_bounds
 
@@ -48,7 +48,7 @@ def anchor_gap(vertex, bounds, p):
         x, y, r, b = rect(bar_bounds(bounds))
         cx, cy = (x+r)/2, (y+b)/2
         w, h, rounded = r-x, b-y, 0
-    elif kind in ("state", "composite"):
+    elif kind in BOX_STATES:
         rounded = corner_radius(bounds, kind == "composite")
     else:
         return abs(math.hypot(p[0]-cx,p[1]-cy) - radius*(.96 if kind == "final" else 1))

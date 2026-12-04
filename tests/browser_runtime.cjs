@@ -176,6 +176,24 @@ async function smoke(browser) {
   assert.equal(interrupted.status,499);
   assert.equal((await request(page,"initialize",{},{timeoutMs:1})).status,504);
   assert.equal((await request(page,"initialize",{})).status,200);
+  const demo = await fs.readFile(path.join(__dirname,"../examples/submachine-internal.smd.json"),"utf8");
+  await page.locator("#format").selectOption("smd");
+  await page.locator("#source").fill(demo);
+  await page.locator("#generate").click();
+  const state = page.locator('#drawing [data-kind="submachine"]');
+  await state.waitFor();
+  const internal = page.locator('#drawing [data-compartment="internal-transitions"]');
+  assert.match(await internal.textContent(), /sample\(period\).*ready.*record\(\)/);
+  assert.equal(await page.locator('#drawing polyline[data-edge-id="sample"]').count(),0);
+  assert.equal(await page.locator('#drawing polyline[data-edge-id="restart"]').count(),1);
+  await page.locator("#export").selectOption("svg-teacher");
+  const [teacher] = await Promise.all([page.waitForEvent("download"),page.locator("#download").click()]);
+  assert.equal(teacher.suggestedFilename(),"diagram-teacher.svg");
+  const teacherSvg = await fs.readFile(await teacher.path(),"utf8");
+  assert.match(teacherSvg,/Motor controller/);
+  assert.doesNotMatch(teacherSvg,/tabindex=|(?:stroke|fill)="#(?!000")/);
+  await fs.writeFile(path.join(output,"diagram-teacher.svg"),teacherSvg);
+  await page.locator("#drawing").screenshot({path:path.join(output,"submachine-internal.png")});
   await page.goto(shell+"gallery/");
   await page.locator("#edit-case").click();
   await page.waitForFunction(()=>new URLSearchParams(location.search).has("case") &&

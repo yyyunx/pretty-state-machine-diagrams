@@ -128,13 +128,16 @@
         <button id="region-properties" type="button">區域屬性</button>
         <select id="component-kind" aria-label="UML component">
           <option value="state">State</option><option value="composite">Composite State</option>
+          <option value="submachine">Submachine State</option>
           <option value="initial">Initial</option><option value="final">Final</option>
           <option value="choice">Choice</option><option value="junction">Junction</option>
           <option value="fork">Fork</option><option value="join">Join</option>
           <option value="shallowHistory">Shallow History</option><option value="deepHistory">Deep History</option>
           <option value="entryPoint">Entry Point</option><option value="exitPoint">Exit Point</option>
           <option value="terminate">Terminate</option><option value="transition">Transition</option>
-        </select><button id="add-component" type="button">放置到畫布</button>
+        </select><label id="new-submachine-field" hidden>Submachine reference ID
+          <input id="new-submachine-id" type="text">
+        </label><button id="add-component" type="button">放置到畫布</button>
         <button id="add-region" type="button">新增正交區域</button>
         <select id="align-mode" aria-label="Alignment"><option value="left">靠左對齊</option><option value="right">靠右對齊</option>
           <option value="top">靠上對齊</option><option value="bottom">靠下對齊</option><option value="center">水平置中對齊</option>
@@ -177,7 +180,8 @@
     </details>
     <div class="viewer-bottom">
       <div class="actions"><label for="export">匯出</label><select id="export">
-        <option value="svg">SVG</option><option value="svg-original">SVG（完整階層）</option><option value="png">PNG</option><option value="model">SMD JSON</option>
+        <option value="svg">SVG</option><option value="svg-original">SVG（完整階層）</option>
+        <option value="svg-teacher">SVG（課堂黑白版）</option><option value="png">PNG</option><option value="model">SMD JSON</option>
         <option value="layout">Layout JSON</option><option value="quality">品質報告 JSON</option>
       </select><button id="download" type="button" disabled>下載</button></div>
       <p id="time"></p>

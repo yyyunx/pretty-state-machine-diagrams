@@ -2,7 +2,7 @@
 
 供老師及 R、S 組逐項確認。下列是 Group F 產生狀態機圖所需的最小資訊，外部資料格式與 Grammar 語意仍待答覆。
 
-Phase 3 查到的公開候選在其主分支仍標示 Parser 與 Converter 待實作。目前缺少可驗證的 R、S 組版本與樣本。CLI 和 Web 使用 SMD 或已解析 Mock JSON，Python SDK 保留 Adapter 注入。 [公開候選狀態](https://github.com/noobist-saiko/process-algebra-converter/blob/88505d7abfddae5981c68cf1fb9374027aa04a82/README.md) · [Python SDK](../../docs/API.md)
+**External Blocker（2026-12-04）**。R 的 main `88505d7` 只有前端與型別骨架。協作分支 `4e7d3d4` 已有暫定 parser、AST、語意 IR 與轉換測試，31 項通過。其公開工作流產出 PA 方程式，語意狀態仍可能是 `not_checked`。尚缺能把明確 State、Region、名稱、連線端點與原始互動對接 F 組的已核定介面。S 組指定網址回應 GitHub 404，需有效存取權或新版網址。CLI 和 Web 使用 SMD 或已解析 Mock JSON，Python SDK 保留 Adapter 注入。 [R main](https://github.com/noobist-saiko/process-algebra-converter/tree/88505d7abfddae5981c68cf1fb9374027aa04a82) · [R 協作分支 Grammar](https://github.com/noobist-saiko/process-algebra-converter/blob/4e7d3d4895cffc96cd74bfe0272bfb7722f61102/docs/grammar.md) · [Python SDK](../../docs/API.md)
 
 ## 最小輸入
 
@@ -14,6 +14,8 @@ Phase 3 查到的公開候選在其主分支仍標示 Parser 與 Converter 待�
 | 已解析控制流的 entry、exit、每條分支續接與 guards、迴圈回邊、平行同步、完成範圍及程序引用結果。對無法解析的節點提供原始 token、程序或檔案及文字範圍。 | 只將語意已確認的行為轉成頂點與轉移。對合法但未決的來源、缺少的定義與語法錯誤保留不同診斷。 |
 
 Group F 目前的 Python 接縫為 `ConverterAdapter.adapt(source) -> Model`，回傳交給 Builder 的明確 SMD draft，或以 `ModelError` 回報診斷。外部可以提供結構化 AST 或已解析行為圖，再由薄 Adapter 轉換。若只提供平坦 ITG，請附可還原階層、命名、互動與來源的對照。共同輸出仍使用 UTF-8 `0.1.0-draft`。導入前需確認各份獨立模型輸出的 `id`，避免將不同版本的 Model 與 Layout Data 配對。
+
+已明確分類的 Submachine State 可帶外部機器 ID、明確名稱及結構化內部轉移。請以 [模型範例](../../examples/submachine-internal.smd.json) 為交接格式。可執行接縫驗證使用 `python -m unittest tests.integration.test_uml_extensions -v`，既有線性、守衛分支、巢狀與正交 Mock 範例使用 `python -m tests.model.run_end_to_end --output-dir integration-output/suite`。
 
 ## 請逐例確認 Grammar
 

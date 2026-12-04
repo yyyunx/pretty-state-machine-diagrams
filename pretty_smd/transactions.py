@@ -4,7 +4,7 @@ from copy import deepcopy
 from dataclasses import asdict
 from math import isfinite
 
-from src.geometry import behavior_lines, box, rect, stroke_box, text_width, transition_text
+from src.geometry import BOX_STATES, box, compartment_lines, rect, stroke_box, text_width, transition_text, vertex_title
 from src.layout.budget import SearchBudget
 from src.layout.editor import _link_paths, _reframe, validate_scene, validate_locks, edit_layout
 from src.layout.engine import LayoutError, _Placement, _label_size
@@ -68,7 +68,7 @@ def put_label(placement, text):
 
 
 def put_node_label(vertex, placement):
-    put_label(placement,vertex.get("displayName"))
+    put_label(placement,vertex_title(vertex))
     label=placement.get("labelBounds")
     if label and vertex["kind"]=="composite":
         label["y"]=placement["bounds"]["y"]-label["height"]/2
@@ -78,11 +78,12 @@ def put_node_label(vertex, placement):
 
 def fit_text(vertex, placement, *, explicit=False):
     b = placement["bounds"]
-    name = vertex.get("displayName", "")
+    name = vertex_title(vertex)
+    lines = compartment_lines(vertex)
     minimum_w = max(100, _label_size(name)[0] if name else 0,
-                    max((text_width(line,9.5)+20 for line in behavior_lines(vertex)),default=0))
+                    max((text_width(line,9.5)+20 for line in lines),default=0))
     minimum_h = max(48, (_label_size(name)[1]+16 if name else 16)+
-                    (len(behavior_lines(vertex))*13+14 if behavior_lines(vertex) else 0))
+                    (len(lines)*13+14 if lines else 0))
     if explicit and (b["width"]+1e-6<minimum_w or b["height"]+1e-6<minimum_h):
         raise InputError(f"State needs at least {minimum_w:g} × {minimum_h:g} for its text.")
     b["width"],b["height"] = max(b["width"],minimum_w),max(b["height"],minimum_h)
@@ -127,7 +128,8 @@ def resize_regions(vertex, geometry, previous, options, model):
 
 def grow_composite_header(previous, vertex, model, geometry):
     def header(v):
-        return 34+13*len(behavior_lines(v))+max(0,(_label_size(v.get("displayName",""))[1] if v.get("displayName") else 0)-20)
+        name = vertex_title(v)
+        return 34+13*len(compartment_lines(v))+max(0,(_label_size(name)[1] if name else 0)-20)
     delta=max(0,header(vertex)-header(previous))
     if not delta:
         return
@@ -136,7 +138,7 @@ def grow_composite_header(previous, vertex, model, geometry):
     geometry["nodes"][key]["bounds"]["height"]+=delta
     for group,paths in (("nodes",ancestors),("regions",regions)):
         for identifier,path in paths.items():
-            if key not in path:
+            if key not in path or identifier not in geometry[group]:
                 continue
             part=geometry[group][identifier]
             for field in ("bounds","labelBounds"):
@@ -255,10 +257,20 @@ def transaction(model, geometry, operations, *, options, locked=None, timeout=8,
         validate_operation(operation)
         elements,owners,parents = index_model(model)
         allocated={**elements,model["id"]:{}}
+        allocated.update(
+            (transition["id"], transition)
+            for vertex in elements.values() for transition in vertex.get("internalTransitions", ())
+        )
         kind,key = operation.get("type"),operation.get("id")
         if kind=="replaceModel":
             replacement=load_json(operation["text"]) if "text" in operation else operation["model"]
             model,_ = prepare_model(replacement,input_format="smd",max_vertices=max_vertices,max_edges=max_edges)
+            vertices,_,_,_=model_index(model)
+            for identifier,vertex in vertices.items():
+                previous = elements.get(identifier)
+                if (previous and previous.get("kind") == vertex["kind"] == "composite"
+                        and previous.get("internalTransitions") != vertex.get("internalTransitions")):
+                    grow_composite_header(previous,vertex,model,geometry)
             continue
         if kind=="replaceLayout":
             replacement=load_json(operation["text"]) if "text" in operation else operation["layout"]
@@ -278,7 +290,8 @@ def transaction(model, geometry, operations, *, options, locked=None, timeout=8,
                 previous=deepcopy(item)
                 patch=operation.get("patch")
                 allowed={"triggers","guard","effect","sourceId","targetId"} if "sourceId" in item else (
-                    {"displayName"} if "vertices" in item else {"displayName","behaviors","pseudostateKind"})
+                    {"displayName"} if "vertices" in item else
+                    {"displayName","behaviors","pseudostateKind","submachine","internalTransitions"})
                 if not isinstance(patch,dict) or set(patch)-allowed:
                     raise InputError("Unknown or immutable property.")
                 if "sourceId" in item and set(patch)&{"triggers","guard","effect"}:
@@ -303,7 +316,7 @@ def transaction(model, geometry, operations, *, options, locked=None, timeout=8,
                             owners[key]["transitions"].remove(item)
                             owner["transitions"].append(item)
                 elif "vertices" not in item:
-                    if item["kind"] in ("state","composite"):
+                    if item["kind"] in BOX_STATES:
                         fit_text(item,geometry["nodes"][key])
                         if item["kind"]=="composite":
                             grow_composite_header(previous,item,model,geometry)
@@ -318,8 +331,8 @@ def transaction(model, geometry, operations, *, options, locked=None, timeout=8,
             elif kind=="resize":
                 if key in locked:
                     raise InputError("Unlock the State before resizing.")
-                if item.get("kind") not in ("state","composite"):
-                    raise InputError("Only State and Composite State support resizing.")
+                if item.get("kind") not in BOX_STATES:
+                    raise InputError("Only State, Composite State and Submachine State support resizing.")
                 bounds=checked_box(operation.get("bounds"))
                 previous=geometry["nodes"][key]["bounds"]
                 geometry["nodes"][key]["bounds"]=bounds
@@ -472,6 +485,8 @@ def transaction(model, geometry, operations, *, options, locked=None, timeout=8,
                     old=current["id"]
                     remap[old]=fresh_id(allocated,"copy")
                     current["id"]=remap[old]
+                    for transition in current.get("internalTransitions", ()):
+                        transition["id"]=fresh_id(allocated,"internal-transition")
                     for region in current.get("regions",()):
                         rid=region["id"]
                         remap[rid]=fresh_id(allocated,"region")
@@ -554,7 +569,7 @@ def transaction(model, geometry, operations, *, options, locked=None, timeout=8,
     geometry["regions"]={k:v for k,v in geometry["regions"].items() if k in regions}
     geometry["edges"]={k:v for k,v in geometry["edges"].items() if k in edges}
     for key,vertex in vertices.items():
-        if vertex["kind"] in ("state","composite"):
+        if vertex["kind"] in BOX_STATES:
             fit_text(vertex,geometry["nodes"][key])
         if geometry["nodes"][key]!=source_layout["nodes"].get(key):
             changed.add(key)

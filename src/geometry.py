@@ -7,6 +7,7 @@ import unicodedata
 SIDES = ("left", "right", "top", "bottom")
 NORMALS = {"left": (-1, 0), "right": (1, 0), "top": (0, -1), "bottom": (0, 1)}
 FONT = "Inter, Segoe UI, Noto Sans TC, sans-serif"
+BOX_STATES = ("state", "composite", "submachine")
 
 
 def box(x, y, width, height):
@@ -64,7 +65,7 @@ def anchor(vertex, bounds, side, fraction=.5):
         return ((bx if direction < 0 else br), cy) if horizontal else (cx, by if direction < 0 else bb)
     if kind == "terminate":
         return cx, cy  # the diagonals meet at the center
-    if kind in ("state", "composite"):
+    if kind in BOX_STATES:
         radius = corner_radius(bounds, kind == "composite")
         minor = h if horizontal else w
         offset = min(minor / 2, abs(fraction - .5) * minor)
@@ -112,9 +113,29 @@ def behavior_lines(vertex):
     return lines
 
 
-def transition_text(edge):
-    if "sourceText" in edge:
+def vertex_title(vertex):
+    name = vertex.get("displayName", "")
+    machine_name = vertex.get("submachine", {}).get("displayName")
+    return f"{name}: {machine_name}" if machine_name else name
+
+
+def internal_transition_lines(vertex):
+    lines = []
+    for transition in vertex.get("internalTransitions", ()):
+        label = transition_text(transition, prefer_source=False)
+        if label.strip():
+            lines.extend(text_lines(label))
+    return lines
+
+
+def compartment_lines(vertex):
+    return behavior_lines(vertex) + internal_transition_lines(vertex)
+
+
+def transition_text(edge, *, prefer_source=True):
+    if prefer_source and "sourceText" in edge:
         return edge["sourceText"]
     guard = f'[{edge["guard"]}]' if "guard" in edge else ""
     effect = f'/ {edge["effect"]}' if "effect" in edge else ""
-    return " ".join(part for part in (", ".join(edge.get("triggers", [])), guard, effect) if part)
+    label = " ".join(part for part in (", ".join(edge.get("triggers", [])), guard, effect) if part)
+    return label or edge.get("sourceText", "")

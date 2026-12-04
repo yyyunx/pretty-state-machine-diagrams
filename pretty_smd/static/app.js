@@ -550,6 +550,15 @@ async function pngFrom(result) {
 el("download").addEventListener("click", async () => {
   if (!displayed) return;
   const kind = el("export").value;
+  if (kind==="svg-teacher") {
+    try {
+      const {model,layout} = current;
+      const response = await transport.request("render",{source:JSON.stringify(model),layout});
+      if (!response.ok) throw new Error(response.body.diagnostics?.[0]?.message || "SVG export failed.");
+      saveFile(response.body.svg,"image/svg+xml","diagram-teacher.svg");
+    } catch (error) { status(error.message); }
+    return;
+  }
   if (kind==="png") {
     try { saveFile(await pngFrom(displayed),"image/png","diagram.png"); }
     catch (error) { status(error.message); }
