@@ -1,0 +1,264 @@
+{
+  "delivery": {
+    "main": "7f0b3cae9774cb4ff94d58eaca096a8959042279",
+    "prs": [
+      {
+        "number": 22,
+        "merged": true,
+        "head": "213a254f5354ffe86582743cf7e643a933f98dc7",
+        "merge_sha": "1ada231adf51559c092cbe8eda7c188123dba7d8",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/22"
+      },
+      {
+        "number": 23,
+        "merged": true,
+        "head": "038dc372b67744ffc807eef80604338d7534e3ea",
+        "merge_sha": "7c392156515d398ff376f6ea3ba4fd8858d13842",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/23"
+      },
+      {
+        "number": 24,
+        "merged": true,
+        "head": "46720cdd32fa03857880e5a3e7a9082dcffd8194",
+        "merge_sha": "43be0e64bbaba89dfa0c38666d27001d4b88da79",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/24"
+      },
+      {
+        "number": 25,
+        "merged": true,
+        "head": "3eeda8e3a1a763b401418c4692ee544e2d889d2b",
+        "merge_sha": "55c1a98ec269bfcbbd3f4a630a91c566a3201b4c",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/25"
+      },
+      {
+        "number": 26,
+        "merged": true,
+        "head": "21a5ebd755c3b7eee09992813aa2523fb1cc508b",
+        "merge_sha": "400a98f9a02499f037dbe71d9867894fb5fd1121",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/26"
+      },
+      {
+        "number": 27,
+        "merged": true,
+        "head": "7d9ccfdbc9f97a7242d6df3690ca029d455a6faf",
+        "merge_sha": "5489d63e0a8ecd56dd06134381a64281fcd8fe5f",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/27"
+      },
+      {
+        "number": 28,
+        "merged": true,
+        "head": "6b65f2e37039d1aa7c4b6900cb9fff50e7b23fc5",
+        "merge_sha": "7f0b3cae9774cb4ff94d58eaca096a8959042279",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/28"
+      }
+    ],
+    "checks": [
+      {
+        "name": "live-acceptance (chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632778/job/145157480349"
+      },
+      {
+        "name": "live-acceptance (webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632778/job/145157480346"
+      },
+      {
+        "name": "live-acceptance (firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632778/job/145157480302"
+      },
+      {
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632778/job/145157318085"
+      },
+      {
+        "name": "cross-browser (edge, windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632778/job/145155916639"
+      },
+      {
+        "name": "cross-browser (firefox, ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632778/job/145155916633"
+      },
+      {
+        "name": "cross-browser (webkit, ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632778/job/145155916606"
+      },
+      {
+        "name": "Apple Safari (native capability check)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632778/job/145155916506"
+      },
+      {
+        "name": "browser (1.61.1)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632611/job/145154531007"
+      },
+      {
+        "name": "browser-site",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632778/job/145154530688"
+      },
+      {
+        "name": "package (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632611/job/145154530610"
+      },
+      {
+        "name": "integration (3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632611/job/145154530607"
+      },
+      {
+        "name": "package (macos-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632611/job/145154530593"
+      },
+      {
+        "name": "package (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632611/job/145154530551"
+      },
+      {
+        "name": "browser (1.62.1)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632611/job/145154530354"
+      },
+      {
+        "name": "integration (3.10)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632611/job/145154529805"
+      }
+    ],
+    "runs": [
+      {
+        "id": 47365632611,
+        "name": "Group F integration tests",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632611"
+      },
+      {
+        "id": 47365632778,
+        "name": "Browser-native Python and Pages",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632778"
+      }
+    ],
+    "protection": {
+      "approvals": 1,
+      "strict": true,
+      "contexts": [
+        "Apple Safari (native capability check)",
+        "browser (1.61.1)",
+        "browser (1.62.1)",
+        "browser-site",
+        "cross-browser (edge, windows-latest)",
+        "cross-browser (firefox, ubuntu-latest)",
+        "cross-browser (webkit, ubuntu-latest)",
+        "integration (3.10)",
+        "integration (3.13)",
+        "package (macos-latest)",
+        "package (ubuntu-latest)",
+        "package (windows-latest)",
+        "renderer-tests"
+      ],
+      "enforce_admins": true,
+      "force_push": false,
+      "deletion": false,
+      "conversations": true
+    },
+    "pages": {
+      "url": "https://yyyunx.github.io/pretty-state-machine-diagrams/",
+      "status": null,
+      "build_type": "workflow"
+    },
+    "issues": [
+      {
+        "number": 15,
+        "state": "open",
+        "title": "[P0] \u78ba\u7acb\u8de8\u7d44 Converter \u2194 SMD Model \u5171\u7528\u5951\u7d04",
+        "html_url": "https://github.com/yyyunx/pretty-state-machine-diagrams/issues/15"
+      },
+      {
+        "number": 16,
+        "state": "open",
+        "title": "[P0] \u6574\u5408\u6b63\u5f0f PA Converter\uff0c\u5b8c\u6210 PA \u2192 SMD \u2192 SVG \u7ba1\u7dda",
+        "html_url": "https://github.com/yyyunx/pretty-state-machine-diagrams/issues/16"
+      },
+      {
+        "number": 17,
+        "state": "open",
+        "title": "[P0] \u5efa\u7acb\u8de8\u7d44 Golden Fixtures \u8207\u7aef\u5230\u7aef\u9a57\u6536\u6e2c\u8a66",
+        "html_url": "https://github.com/yyyunx/pretty-state-machine-diagrams/issues/17"
+      },
+      {
+        "number": 18,
+        "state": "open",
+        "title": "[P1] PA Source Mapping\uff1a\u539f\u59cb\u6587\u5b57\u8207\u5716\u5f62\u96d9\u5411\u5b9a\u4f4d",
+        "html_url": "https://github.com/yyyunx/pretty-state-machine-diagrams/issues/18"
+      },
+      {
+        "number": 19,
+        "state": "closed",
+        "title": "[P1] UML \u8a9e\u610f\u8a3a\u65b7\u8207\u5716\u5f62\u898f\u7bc4\u5dee\u7570\u6574\u5408",
+        "html_url": "https://github.com/yyyunx/pretty-state-machine-diagrams/issues/19"
+      },
+      {
+        "number": 20,
+        "state": "closed",
+        "title": "[P2] Incremental Layout\uff1a\u5c40\u90e8\u7de8\u8f2f\u5f8c\u7684\u7a69\u5b9a\u6392\u7248",
+        "html_url": "https://github.com/yyyunx/pretty-state-machine-diagrams/issues/20"
+      }
+    ]
+  },
+  "deployed_source": {
+    "site": "https://yyyunx.github.io/pretty-state-machine-diagrams/",
+    "main": "7f0b3cae9774cb4ff94d58eaca096a8959042279",
+    "wheel_sha256": "7db981722c9cc29ddebb66c85721d6cd58fd1d63c81916ded1f4dd74dec5a074",
+    "source_sha256": {
+      "src/renderer/renderer.py": "1e2c0d3bcd9ee624c36684af1c642432b691cfad9909905c76fdf42cef2a8f3e",
+      "pretty_smd/incremental.py": "0b44aab6e7f6742507154f9472278978e7cce72b53856bf2ebfc702785d221c8",
+      "pretty_smd/static/app.js": "9f0805e53e9d1d3fd1497fcac2fbd911175e1e5f945d8b5596fbf1f366402693",
+      "pretty_smd/static/source-map.js": "50eef0a2bf1271e4298af36dbb99f3dd96d55958b9385664bd11a96f9f48db20"
+    },
+    "verified": true
+  },
+  "clean_clone": {
+    "tested_commit": "7f0b3cae9774cb4ff94d58eaca096a8959042279",
+    "canonical_main": "7f0b3cae9774cb4ff94d58eaca096a8959042279",
+    "python_tests": 126,
+    "golden_pass": 7,
+    "golden_pending": 4,
+    "installed_cli_teacher_export": "passed",
+    "groupctl_main_test": "E-20261204T153453Z-yyyunx-f7c9dc0d12",
+    "dependencies": [
+      "attrs==26.1.0",
+      "jsonschema==4.23.0",
+      "jsonschema-specifications==2025.9.1",
+      "referencing==0.37.0",
+      "rpds-py==2026.9.1"
+    ]
+  }
+}

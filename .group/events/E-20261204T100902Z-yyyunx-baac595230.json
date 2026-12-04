@@ -1,0 +1,12 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T100902Z-yyyunx-baac595230",
+  "event_type": "question",
+  "group_id": "F",
+  "person_id": "yyyunx",
+  "created_at": "2026-12-04T10:09:02.786357Z",
+  "related_events": [],
+  "question_id": "Q-yyyunx-ccb14cb290",
+  "text": "Phase 2 #15-#20 已以獨立PR #22-#27提交。請R/S與F受影響成員本人確認：已解析SMD可透過既有Adapter進入F；正式Grammar、State/Region映射與source location仍pending。#18目前僅Mock sidecar，version1/kind mock/modelId/source/mappings(elementId,start,end)/diagnostics，UTF-16零起半開區間，未修改Model Schema。請確認正式來源span單位與轉接方式。R main eaf139f已有Parser/Converter但Grammar provisional且缺核定階層輸出，S網址仍不可取得。",
+  "blocking": false
+}

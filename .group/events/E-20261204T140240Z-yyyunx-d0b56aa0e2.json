@@ -1,0 +1,15 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T140240Z-yyyunx-d0b56aa0e2",
+  "event_type": "finding",
+  "group_id": "F",
+  "person_id": "yyyunx",
+  "created_at": "2026-12-04T14:02:40.126020Z",
+  "related_events": [],
+  "summary": "Competitive Base 最佳化已推送 feature/competitive-base-optimization (02ca645)。保留六PR整合基線 d8ed242，D 08c5c43 與 E 4a4e5ad 無明確授權，不複製程式碼；D驗證及E44項測試通過。本組126項回歸、7組Golden、Chromium44組原生一致性通過；Editor、來源定位、Workspace與離線通過。增量改名相較前版約1.51–1.72倍、位移0，仍慢於同輪full；完整14例保持品質但部分計時退步，原始資料全部保存。#22-24已合併，#25其餘必要CI通過但Safari仍排隊；#26-27按既有保護順序整合中。正式PA、跨組契約與來源span仍pending，沒有人工Review或他人共識。",
+  "evidence": [
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/tree/feature/competitive-base-optimization/benchmarks/competitive",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/tree/feature/competitive-baseline",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/25"
+  ]
+}
