@@ -1,0 +1,26 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T084236Z-yyyunx-7caa7f76ad",
+  "event_type": "final_candidate",
+  "group_id": "F",
+  "person_id": "yyyunx",
+  "created_at": "2026-12-04T08:42:36.394806Z",
+  "related_events": [
+    "E-20261204T084236Z-yyyunx-f387a4ce54"
+  ],
+  "canonical_commit": "b2c5432e1540160a305f31ec542719ba9d22529a",
+  "candidate_report_path": ".group/final/candidate.md",
+  "test_evidence": [
+    "E-20261204T084236Z-yyyunx-f387a4ce54"
+  ],
+  "known_issues": [
+    "Issues #15 and #17 remain open pending cross-group confirmation.",
+    "Official R/S Converter handoff and unresolved PA semantics remain external dependencies.",
+    "No human FINAL approval or cross-group consensus is asserted.",
+    "Candidate metadata is published on a personal branch to preserve main PR protection."
+  ],
+  "report_sha256": "b7fd80d88bea61fee951458ced1f5ad3ae5fde0c30ab6e79f7c2691fff31433d",
+  "dispositions": {},
+  "human_evidence": [],
+  "evidence_mode": "real"
+}

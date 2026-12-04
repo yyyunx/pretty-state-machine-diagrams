@@ -19,20 +19,22 @@
 
 
 ## Result
-PR #12 CI passed; merge awaiting required teammate review
+Base Repository integration of PR #12, #14 and #21 validated at the recorded canonical SHA.
 
 ## Canonical Commit
-d694e5d0bbb0a721ffe303c3bc5ffb8e2aad3e92
+b2c5432e1540160a305f31ec542719ba9d22529a
 
 ## Important Changes
 
 ## Validation
-Automated checks passed. Evidence: E-20261204T070955Z-yyyunx-cc65af7193.
+Automated checks passed. Evidence: E-20261204T084236Z-yyyunx-f387a4ce54.
 - ["C:\\Users\\User\\Desktop\\大三上\\ai輔助\\pretty-state-machine-diagrams\\.venv\\Scripts\\python.exe", "-m", "unittest", "discover", "-s", "tests", "-v"]
 
 ## Known Limitations
-PR #12 awaits another member review under docs/COLLABORATION.md; current main does not contain PR #12.
-R/S official converter handoff remains external blocker.
+Issues #15 and #17 remain open pending cross-group confirmation.
+Official R/S Converter handoff and unresolved PA semantics remain external dependencies.
+No human FINAL approval or cross-group consensus is asserted.
+Candidate metadata is published on a personal branch to preserve main PR protection.
 
 ## Unincorporated Changes
 
