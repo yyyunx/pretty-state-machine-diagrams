@@ -4,7 +4,7 @@ from unittest import TestCase
 from pretty_smd import generate
 from pretty_smd.bridge import execute_json
 from src.model import ModelError
-from src.model.adapter import UnavailableConverterAdapter
+from src.model.external import UnavailableConverterAdapter
 
 
 class ExternalConverterTests(TestCase):

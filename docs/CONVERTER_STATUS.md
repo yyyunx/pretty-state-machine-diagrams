@@ -10,7 +10,7 @@ Issue #16 仍為 External Blocker。查核日期 2026-12-04。
 
 ```python
 from pretty_smd import generate
-from src.model.adapter import UnavailableConverterAdapter
+from src.model.external import UnavailableConverterAdapter
 
 adapter = UnavailableConverterAdapter("R", "Awaiting confirmed hierarchical SMD export.")
 generate("System = i1 . C", input_format="pa", adapter=adapter)

@@ -15,21 +15,6 @@ class ConverterAdapter(Protocol):
         ...
 
 
-class UnavailableConverterAdapter:
-    """Report an external provider blocker through the existing diagnostic API."""
-
-    def __init__(self, provider: str, reason: str):
-        if not provider.strip() or not reason.strip():
-            raise ValueError("Converter provider and blocking reason must be supplied.")
-        self.provider, self.reason = provider, reason
-
-    def adapt(self, source: object) -> Model:
-        raise ModelError(Diagnostic.at(
-            "external-converter-blocked", (), f"{self.provider}: {self.reason}",
-            source_text=source if isinstance(source, str) else None,
-        ))
-
-
 def transform_model(source: object, adapter: ConverterAdapter) -> Model:
     """Build a validated model from a Converter adapter's explicit draft."""
     return build_model(adapter.adapt(source))
