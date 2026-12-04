@@ -30,6 +30,8 @@
 
 ## 重跑
 
+[本輪驗收快照](acceptance.json) 記錄 126 項 Python、7 組 Golden、Chromium 44 組原生一致性及 Firefox 153／WebKit 26.5 的編輯、來源定位、匯出、Workspace、手機／平板與離線驗收。第一次 Chromium 的 UI 階段通過後，原生比較因選到系統 Python 中止；改用專案 `.venv` 只重跑 parity 並通過，沒有將失敗隱藏成單次完整成功。
+
 Python 先依 README 安裝專案；Node harness 需本機 Playwright 與 Chromium。外部版本 clone 後先審查 renderer、geometry、svg-path 及測試；本工具不下載或執行 R/S，也不執行 D/E 的安裝／啟動腳本。
 
 ```sh
