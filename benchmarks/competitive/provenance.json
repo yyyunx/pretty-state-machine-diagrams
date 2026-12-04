@@ -5,10 +5,12 @@
   "E": "4a4e5ad09670e1d1d577273c15ac5e9fec49cb35",
   "note": "F-before is the locally validated six-PR integration candidate; formal main integration is ongoing.",
   "after_source_sha256": {
-    "src/renderer/renderer.py": "22528185b2063d2bbbebee490b49a812a2cc4c5687612741987a41d8292d2779",
-    "pretty_smd/incremental.py": "b6fc4b2d23b2bf37f17cbf491e4ef96cc4a61822c4f72c4aa177ffbc52dcde58",
-    "pretty_smd/static/source-map.js": "3f2e816f4d1cd38ce55b64b9b300bcdf68cbc3d333b76aa324ebce647de0cf58",
-    "pretty_smd/static/app.js": "8ba906d3afa1a2997808a5179f8a9cc3b25709152580bfffc25b28408765da80"
+    "src/renderer/renderer.py": "1e2c0d3bcd9ee624c36684af1c642432b691cfad9909905c76fdf42cef2a8f3e",
+    "pretty_smd/incremental.py": "e4f3b49eb970e5406d8e72454f2e5f4baac50300925f1460ddaf6dab11a186c8",
+    "pretty_smd/static/source-map.js": "50eef0a2bf1271e4298af36dbb99f3dd96d55958b9385664bd11a96f9f48db20",
+    "pretty_smd/static/app.js": "9f0805e53e9d1d3fd1497fcac2fbd911175e1e5f945d8b5596fbf1f366402693"
   },
-  "license": "No LICENSE/COPYING/reuse grant found in D/E inspected trees. No D/E source copied into F."
+  "license": "No LICENSE/COPYING/reuse grant found in D/E inspected trees. No D/E source copied into F.",
+  "after_source_commit": "b67fddca88b9584812a6ff355be2c3f3b486264b",
+  "hash_encoding": "Canonical git blob bytes (UTF-8/LF), independent of checkout CRLF."
 }
