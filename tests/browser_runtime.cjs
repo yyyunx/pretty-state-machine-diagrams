@@ -166,6 +166,21 @@ async function smoke(browser) {
   const seeded = await request(page,"validate",{source:'{"id":"dup","id":"dup2"}'});
   assert.equal(seeded.status,422);
   assert.match(seeded.body.diagnostics[0].message,/Duplicate JSON/);
+  const revisionModel={schemaVersion:"0.1.0-draft",id:"incremental-worker",regions:[{
+    id:"root",vertices:[{id:"a",kind:"state",displayName:"A"},{id:"b",kind:"state",displayName:"B"}],
+    transitions:[{id:"ab",sourceId:"a",targetId:"b"}]}]};
+  const revisionScene=await request(page,"generate",{source:JSON.stringify(revisionModel),format:"smd"});
+  assert.equal(revisionScene.status,200);
+  const nextModel=structuredClone(revisionModel);
+  nextModel.regions[0].vertices[1].displayName="C";
+  const fixed=revisionScene.body.layout.nodes.a.bounds;
+  const revision=await request(page,"incremental",{source:JSON.stringify(nextModel),
+    previousModel:revisionModel,layout:revisionScene.body.layout,locked:{a:{x:fixed.x,y:fixed.y}}});
+  assert.equal(revision.status,200,JSON.stringify(revision.body));
+  assert.deepEqual(revision.body.model,nextModel);
+  assert.equal(revision.body.edit.node_displacement,0);
+  assert.equal(revision.body.edit.fallback,false);
+  assert.deepEqual(revision.body.layout.nodes.a,revisionScene.body.layout.nodes.a);
   const interrupted = await page.evaluate(async () => {
     const engine = window.prettySmdTransport;
     const payload = {source:document.querySelector("#source").value,algorithm:"advanced",mode:"quality"};
