@@ -1,0 +1,15 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261129T161910Z-yyyunx-9e4358829a",
+  "event_type": "finding",
+  "group_id": "F",
+  "person_id": "yyyunx",
+  "created_at": "2026-11-29T16:19:10.070535Z",
+  "related_events": [],
+  "summary": "Canvas UX 修正提交 9f8cfaf 已在 fix/canvas-viewport-ux，PR #9 以最新 main 243da70 為基底。Smart Fit 依實際 SVG 內容，連續縮小及極限平移仍可找回，支援雙指／Space／中鍵、縮圖、搜尋展開定位、面板與全螢幕。原生84項、五例E2E、Chromium大型圖與快取版本切換通過。請組員審查 PR #9 後由 main Pages 發布。",
+  "evidence": [
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/9",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/46283008131",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/blob/9f8cfaf/docs/CANVAS_VIEWPORT.md"
+  ]
+}

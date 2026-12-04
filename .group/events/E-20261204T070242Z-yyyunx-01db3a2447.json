@@ -1,0 +1,17 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T070242Z-yyyunx-01db3a2447",
+  "event_type": "finding",
+  "group_id": "F",
+  "person_id": "yyyunx",
+  "created_at": "2026-12-04T07:02:42.029420Z",
+  "related_events": [
+    "E-20261127T070133Z-yyyunx-7055482405"
+  ],
+  "evidence": [
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/12",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47285937941",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47285938024"
+  ],
+  "summary": "Final Optimization PR #12（000471d）已開啟審查。新增顯式 Submachine State、Internal Transition 及共用 Renderer 的課堂 SVG。Python 104 項通過、0 失敗，5 組 Mock 通過，外部 Layout 與自動排版課堂 SVG 雜湊一致。PR CI 已啟動。R 尚缺核定的階層交接介面，S 指定 repository 不可取得。請 Layout 與 Renderer 成員用自己的身分審查與記錄共識。"
+}
