@@ -1,0 +1,21 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T154911Z-yyyunx-e5da91573d",
+  "event_type": "finding",
+  "group_id": "F",
+  "person_id": "yyyunx",
+  "created_at": "2026-12-04T15:49:11.511380Z",
+  "related_events": [
+    "E-20261204T154510Z-yyyunx-e6f1e1c970"
+  ],
+  "summary": "Competitive Base 最終交付完成。PR #22–#28 全部 Merge Commit 合併；main 7f0b3cae9774cb4ff94d58eaca096a8959042279，本機 main 已同步且 Require approvals=1、13個必要檢查、strict、管理員約束與禁止 force/delete 均保留。main 16項CI檢查與正式站 Chromium/Firefox/WebKit、原生Safari全部通過。正式wheel雜湊及四個實作檔案核對main成功。乾淨clone在最新main重建安裝、126項回歸、Teacher SVG匯出通過；Golden7 PASS/4 Pending。groupctl test main 與 canonical FINAL均於此SHA重跑。FINAL Candidate E-20261204T154510Z-yyyunx-e6f1e1c970 已在本人people分支發布，無人類FINAL核准或跨組共識宣稱。#19/#20已完成關閉；#15/#16/#17/#18保留正式契約/Converter/fixture/source-span未決。比較資料、退步與CI失敗均保留，D/E僅採設計參考、未複製無授權原始碼。原作者貢獻保留於完整Git歷史。",
+  "evidence": [
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/28",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632611",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632778",
+    "https://yyyunx.github.io/pretty-state-machine-diagrams/",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/blob/f8c23f3cfa265bf998c76d66d3c604ebf52dce25/.group/final/candidate.md",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/blob/f8c23f3cfa265bf998c76d66d3c604ebf52dce25/.group/final/competitive-evidence.json",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/commits/7f0b3cae9774cb4ff94d58eaca096a8959042279"
+  ]
+}
