@@ -1,0 +1,48 @@
+{
+  "source_commit": "b67fddca88b9584812a6ff355be2c3f3b486264b",
+  "python_unittest": {
+    "passed": 126,
+    "command": "python -m unittest discover -s tests -v"
+  },
+  "golden": {
+    "passed": 7,
+    "pending": [
+      "pa-loop",
+      "pa-ref",
+      "invalid-pa",
+      "submachine-internal"
+    ],
+    "command": "python -m tests.integration.golden"
+  },
+  "node_source_map": {
+    "passed": 3
+  },
+  "external_reviewed_tests": {
+    "D": "renderer input validation passed",
+    "E": 44
+  },
+  "chromium": {
+    "version": "159.0.8154.6",
+    "editor_workspace_source_mapping_export_offline": "passed",
+    "native_parity_cases": 44,
+    "native_parity": "passed after selecting project .venv Python; initial system-Python lookup failed"
+  },
+  "browsers": [
+    {
+      "target": "firefox",
+      "browser": "153.0",
+      "editor": true,
+      "phone": true,
+      "tablet": true,
+      "offlineMethod": "test origin disconnected"
+    },
+    {
+      "target": "webkit",
+      "browser": "26.5",
+      "editor": true,
+      "phone": true,
+      "tablet": true,
+      "offlineMethod": "test origin disconnected"
+    }
+  ]
+}

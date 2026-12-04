@@ -50,27 +50,16 @@ let inputEpoch = 0;
 let sourceMapping = null;
 let sourceMappedIds = new Set();
 const ns = "http://www.w3.org/2000/svg";
+let sourceOwnerModel = null;
+let sourceOwners = new Map();
 
 function sourceOwner(id) {
   if (!current) return null;
-  function walk(region) {
-    if (region.id===id) return {id,field:"regions"};
-    for (const edge of region.transitions) if (edge.id===id) return {id,field:"transitions"};
-    for (const vertex of region.vertices) {
-      if (vertex.id===id || (vertex.internalTransitions || []).some(item=>item.id===id))
-        return {id:vertex.id,field:"vertices"};
-      for (const child of vertex.regions || []) {
-        const found=walk(child);
-        if (found) return found;
-      }
-    }
-    return null;
+  if (sourceOwnerModel!==current.model) {
+    sourceOwners=MockSourceMap.ownerIndex(current.model);
+    sourceOwnerModel=current.model;
   }
-  for (const region of current.model.regions) {
-    const found=walk(region);
-    if (found) return found;
-  }
-  return null;
+  return sourceOwners.get(id) || null;
 }
 
 function usableSourceMap() {

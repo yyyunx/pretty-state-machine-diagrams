@@ -1,0 +1,22 @@
+{
+  "node": "v22.23.1",
+  "scenario": "source-owner lookup only; no DOM or browser frame-time claim",
+  "records": [
+    {
+      "name": "before",
+      "vertices": 500,
+      "queries": 5000,
+      "repetitions": 5,
+      "includesIndexBuild": true,
+      "median_ms": 160.97320000000002
+    },
+    {
+      "name": "after",
+      "vertices": 500,
+      "queries": 5000,
+      "repetitions": 5,
+      "includesIndexBuild": true,
+      "median_ms": 10.42190000000005
+    }
+  ]
+}

@@ -34,7 +34,22 @@
       item.start<=start && start<item.end : item.start<end && start<item.end).map(item=>item.elementId))];
   }
   function rangesFor(map,id) { return map.mappings.filter(item=>item.elementId===id); }
-  const api={validate,idsAt,rangesFor};
+  function ownerIndex(model) {
+    const owners=new Map();
+    function visit(region) {
+      owners.set(region.id,{id:region.id,field:"regions"});
+      for (const edge of region.transitions) owners.set(edge.id,{id:edge.id,field:"transitions"});
+      for (const vertex of region.vertices) {
+        const owner={id:vertex.id,field:"vertices"};
+        owners.set(vertex.id,owner);
+        for (const item of vertex.internalTransitions || []) owners.set(item.id,owner);
+        for (const child of vertex.regions || []) visit(child);
+      }
+    }
+    for (const region of model.regions) visit(region);
+    return owners;
+  }
+  const api={validate,idsAt,rangesFor,ownerIndex};
   if (typeof module!=="undefined" && module.exports) module.exports=api;
   root.MockSourceMap=api;
 })(typeof window==="undefined" ? globalThis : window);

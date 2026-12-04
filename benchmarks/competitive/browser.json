@@ -1,0 +1,357 @@
+{
+  "browser": "159.0.8154.6",
+  "scope": "Identical supplied F geometry, common flat subset, no PA or automatic-layout ranking. F Python render timings are separate. Text box intersections use actual browser text metrics, not semantic correctness.",
+  "records": [
+    {
+      "case": "bidirectional",
+      "group": "D",
+      "median_ms": 0.8999999761581421,
+      "textBoxIntersections": 0,
+      "textElements": 8,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "bidirectional",
+      "group": "E",
+      "median_ms": 0.7999999523162842,
+      "textBoxIntersections": 0,
+      "textElements": 8,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "bidirectional",
+      "group": "F-before",
+      "median_ms": 1,
+      "textBoxIntersections": 0,
+      "textElements": 8,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "bidirectional",
+      "group": "F-after",
+      "median_ms": 1,
+      "textBoxIntersections": 0,
+      "textElements": 8,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "cycle",
+      "group": "D",
+      "median_ms": 0.699999988079071,
+      "textBoxIntersections": 0,
+      "textElements": 8,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "cycle",
+      "group": "E",
+      "median_ms": 0.699999988079071,
+      "textBoxIntersections": 0,
+      "textElements": 8,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "cycle",
+      "group": "F-before",
+      "median_ms": 1.0999999642372131,
+      "textBoxIntersections": 0,
+      "textElements": 8,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "cycle",
+      "group": "F-after",
+      "median_ms": 1.199999988079071,
+      "textBoxIntersections": 0,
+      "textElements": 8,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "depth-5",
+      "status": "N/A",
+      "reason": "Common flat-geometry adapter intentionally excludes hierarchy and submachine cases; no feature verdict."
+    },
+    {
+      "case": "linear",
+      "group": "D",
+      "median_ms": 0.7999999523162842,
+      "textBoxIntersections": 0,
+      "textElements": 4,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "linear",
+      "group": "E",
+      "median_ms": 1.0999999642372131,
+      "textBoxIntersections": 0,
+      "textElements": 5,
+      "diagnostics": [
+        "Layout: behavior text may exceed width vertex-2"
+      ],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "linear",
+      "group": "F-before",
+      "median_ms": 0.40000003576278687,
+      "textBoxIntersections": 0,
+      "textElements": 5,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "linear",
+      "group": "F-after",
+      "median_ms": 0.5,
+      "textBoxIntersections": 0,
+      "textElements": 5,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "multilingual",
+      "group": "D",
+      "median_ms": 0.5,
+      "textBoxIntersections": 0,
+      "textElements": 3,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "multilingual",
+      "group": "E",
+      "median_ms": 0.5,
+      "textBoxIntersections": 0,
+      "textElements": 3,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "multilingual",
+      "group": "F-before",
+      "median_ms": 0.6000000238418579,
+      "textBoxIntersections": 0,
+      "textElements": 3,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "multilingual",
+      "group": "F-after",
+      "median_ms": 0.699999988079071,
+      "textBoxIntersections": 0,
+      "textElements": 3,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "nested",
+      "status": "N/A",
+      "reason": "Common flat-geometry adapter intentionally excludes hierarchy and submachine cases; no feature verdict."
+    },
+    {
+      "case": "orthogonal",
+      "status": "N/A",
+      "reason": "Common flat-geometry adapter intentionally excludes hierarchy and submachine cases; no feature verdict."
+    },
+    {
+      "case": "pseudostates",
+      "status": "N/A",
+      "reason": "Common flat-geometry adapter intentionally excludes hierarchy and submachine cases; no feature verdict."
+    },
+    {
+      "case": "resolvedBranch",
+      "group": "D",
+      "median_ms": 0.5,
+      "textBoxIntersections": 0,
+      "textElements": 4,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "resolvedBranch",
+      "group": "E",
+      "median_ms": 0.5,
+      "textBoxIntersections": 0,
+      "textElements": 4,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "resolvedBranch",
+      "group": "F-before",
+      "median_ms": 0.5,
+      "textBoxIntersections": 0,
+      "textElements": 4,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "resolvedBranch",
+      "group": "F-after",
+      "median_ms": 0.40000003576278687,
+      "textBoxIntersections": 0,
+      "textElements": 4,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "self-loop",
+      "group": "D",
+      "median_ms": 0.30000001192092896,
+      "textBoxIntersections": 0,
+      "textElements": 5,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "self-loop",
+      "group": "E",
+      "median_ms": 0.19999998807907104,
+      "textBoxIntersections": 0,
+      "textElements": 5,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "self-loop",
+      "group": "F-before",
+      "median_ms": 0.30000001192092896,
+      "textBoxIntersections": 0,
+      "textElements": 5,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "self-loop",
+      "group": "F-after",
+      "median_ms": 0.30000001192092896,
+      "textBoxIntersections": 0,
+      "textElements": 5,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "submachine-internal",
+      "status": "N/A",
+      "reason": "Common flat-geometry adapter intentionally excludes hierarchy and submachine cases; no feature verdict."
+    },
+    {
+      "case": "synthetic-12",
+      "group": "D",
+      "median_ms": 0.699999988079071,
+      "textBoxIntersections": 0,
+      "textElements": 25,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "synthetic-12",
+      "group": "E",
+      "median_ms": 0.800000011920929,
+      "textBoxIntersections": 0,
+      "textElements": 25,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "synthetic-12",
+      "group": "F-before",
+      "median_ms": 0.8999999761581421,
+      "textBoxIntersections": 0,
+      "textElements": 25,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "synthetic-12",
+      "group": "F-after",
+      "median_ms": 1.199999988079071,
+      "textBoxIntersections": 0,
+      "textElements": 25,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "synthetic-28",
+      "group": "D",
+      "median_ms": 1.7999999523162842,
+      "textBoxIntersections": 0,
+      "textElements": 60,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "synthetic-28",
+      "group": "E",
+      "median_ms": 1.2999999523162842,
+      "textBoxIntersections": 0,
+      "textElements": 60,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "synthetic-28",
+      "group": "F-before",
+      "median_ms": 2.400000035762787,
+      "textBoxIntersections": 0,
+      "textElements": 60,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "synthetic-28",
+      "group": "F-after",
+      "median_ms": 1.9000000357627869,
+      "textBoxIntersections": 0,
+      "textElements": 60,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "synthetic-48",
+      "group": "D",
+      "median_ms": 2.5,
+      "textBoxIntersections": 0,
+      "textElements": 104,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "synthetic-48",
+      "group": "E",
+      "median_ms": 1.699999988079071,
+      "textBoxIntersections": 0,
+      "textElements": 104,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "synthetic-48",
+      "group": "F-before",
+      "median_ms": 4.300000011920929,
+      "textBoxIntersections": 0,
+      "textElements": 104,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "synthetic-48",
+      "group": "F-after",
+      "median_ms": 3.900000035762787,
+      "textBoxIntersections": 0,
+      "textElements": 104,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    }
+  ]
+}

@@ -12,6 +12,33 @@ def fixture(name):
 
 
 class RendererTests(unittest.TestCase):
+    def test_open_arrow_and_explicit_marker_namespace(self):
+        import xml.etree.ElementTree as ET
+        model, layout = fixture("basic.smd.json"), fixture("basic.layout.json")
+        for teacher in (False, True):
+            svg = render(model, layout, teacher=teacher, marker_id="diagram-two.arrow")
+            root = ET.fromstring(svg)
+            marker = root.find("{http://www.w3.org/2000/svg}defs/{http://www.w3.org/2000/svg}marker")
+            self.assertEqual(marker.attrib["id"], "diagram-two.arrow")
+            self.assertEqual(marker[0].attrib["fill"], "none")
+            self.assertNotIn("Z", marker[0].attrib["d"])
+            self.assertIn('marker-end="url(#diagram-two.arrow)"', svg)
+            if teacher:
+                self.assertEqual(marker[0].attrib["stroke"], "#000")
+        for invalid in ("", "a) url(evil)", 'a"', None):
+            with self.assertRaises(RenderError):
+                render(model, layout, marker_id=invalid)
+
+    def test_unknown_glyph_is_not_silently_rendered(self):
+        model, layout = fixture("basic.smd.json"), fixture("basic.layout.json")
+        vertex = model["regions"][0]["vertices"][0]
+        vertex["kind"] = "unknown"
+        with self.assertRaisesRegex(RenderError, "unsupported vertex"):
+            render(model, layout)
+        vertex.update(kind="pseudostate", pseudostateKind="unknown")
+        with self.assertRaisesRegex(RenderError, "unsupported pseudostate"):
+            render(model, layout)
+
     def test_basic_pair_renders_standalone_svg(self):
         svg = render(fixture("basic.smd.json"), fixture("basic.layout.json"))
         self.assertIn('<svg', svg)

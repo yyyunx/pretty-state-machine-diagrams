@@ -6,6 +6,10 @@
 
 [共用介面](docs/INTERFACE.md) · [跨組契約提案與待確認項目](docs/SHARED_CONTRACT.md) · [Converter 交接](src/model/CONVERTER_HANDOFF.md) · [Schema](schemas/)
 
+Phase 2 提供 [明確 SMD Adapter](docs/RESOLVED_HANDOFF.md)、[Mock 來源雙向定位](docs/MOCK_SOURCE_MAPPING.md)、[UML 診斷](docs/UML_PHASE2_REVIEW.md) 及 [保留版面的增量更新](docs/INCREMENTAL_MODEL.md)。正式 PA Converter 與來源契約仍待外部交付，Mock 不代表正式 PA 支援。
+
+[D/E/F 評估與授權界線](docs/FINAL_ACCEPTANCE.md#competitive-base-評估) · [最佳化前後量測與重跑](benchmarks/competitive/REPORT.md)
+
 共同驗收可用下列命令，fixture manifest 保留固定來源與待確認狀態。Issue #15、#17 的跨組介面及 PA 語意確認持續開放。
 
 ~~~sh

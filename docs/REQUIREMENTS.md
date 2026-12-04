@@ -12,4 +12,17 @@
 
 ## 驗收
 
+目前實作追溯如下。正式 PA 與跨組確認不因本地測試通過而視為完成。
+
+| 要求 | 實作／證據 | 驗收 |
+| --- | --- | --- |
+| 原始命名、匿名、每層 Region 與轉移 | Model Schema、`tests/integration/test_contracts.py` | Golden Fixtures 與 Schema 回歸 |
+| Composite 上方名稱、Region 虛線留白 | `src/renderer`、`tests/renderer`、Browser visual | SVG／編輯器／Teacher 回歸 |
+| Submachine 與 Internal Transition | `examples/submachine-internal.smd.json`、`tests/integration/test_uml_extensions.py` | Model → Layout → Renderer → Editor／匯出 |
+| Converter 交接及未決診斷 | `ResolvedModelAdapter`、`UnavailableConverterAdapter` | 本地接縫完成；正式 PA External Blocker |
+| 共同、可重跑案例 | `tests/fixtures/shared/manifest.json`、`python -m tests.integration.golden` | 7 PASS、4 Pending；跨組確認保留 |
+| 原文與圖形雙向定位 | `static/source-map.js`、`tests/source_map.test.cjs`、Browser visual | Mock UTF-16 sidecar；正式來源契約未定 |
+| 局部更新、鎖定與既有功能相容 | `pretty_smd/incremental.py`、`tests/test_incremental_model.py` | 3 固定模型比較、完整回歸 |
+| 客觀比較及可重現性 | [Competitive Benchmark](../benchmarks/competitive/REPORT.md) | 14 固定案例、D/E 原始測試、共同範圍瀏覽器 |
+
 本階段驗收兩份 Schema、兩組成對 Mock、跨檔關聯與協作流程。正式開發前由三位成員確認共同決策。正式整合時要追加老師提供的實際 Process Algebra 案例，驗證轉移語意、巢狀區域與匿名元素在成圖中一致，並確認分隔線、文字、節點和轉移路徑的可讀性。

@@ -1,0 +1,153 @@
+{
+  "source_before": "d8ed2422c36f50382bb476e377fb7b01d720917c",
+  "source_after": "ac1dd04079d957591632e812df42f308ea0792c5",
+  "python": "3.13.12",
+  "before": [
+    {
+      "case": "linear",
+      "scenario": "rename one state in a saved layout translated by (100,80)",
+      "full_median_ms": 21.534,
+      "incremental_median_ms": 78.801,
+      "full_node_displacement": 512.25,
+      "incremental_node_displacement": 0.0,
+      "affected_edges": 2,
+      "total_edges": 3,
+      "fallback": false,
+      "locked_id": "vertex-1",
+      "full_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      },
+      "incremental_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      }
+    },
+    {
+      "case": "nested",
+      "scenario": "rename one state in a saved layout translated by (100,80)",
+      "full_median_ms": 90.087,
+      "incremental_median_ms": 201.632,
+      "full_node_displacement": 1664.812,
+      "incremental_node_displacement": 0.0,
+      "affected_edges": 3,
+      "total_edges": 12,
+      "fallback": false,
+      "locked_id": "vertex-1",
+      "full_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      },
+      "incremental_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      }
+    },
+    {
+      "case": "orthogonal",
+      "scenario": "rename one state in a saved layout translated by (100,80)",
+      "full_median_ms": 70.92,
+      "incremental_median_ms": 145.987,
+      "full_node_displacement": 1408.687,
+      "incremental_node_displacement": 0.0,
+      "affected_edges": 2,
+      "total_edges": 10,
+      "fallback": false,
+      "locked_id": "vertex-1",
+      "full_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      },
+      "incremental_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      }
+    }
+  ],
+  "after": [
+    {
+      "case": "linear",
+      "scenario": "rename one state in a saved layout translated by (100,80)",
+      "full_median_ms": 15.633,
+      "incremental_median_ms": 27.583,
+      "full_node_displacement": 512.25,
+      "incremental_node_displacement": 0.0,
+      "affected_edges": 0,
+      "total_edges": 3,
+      "fallback": false,
+      "locked_id": "vertex-1",
+      "full_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      },
+      "incremental_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      }
+    },
+    {
+      "case": "nested",
+      "scenario": "rename one state in a saved layout translated by (100,80)",
+      "full_median_ms": 91.971,
+      "incremental_median_ms": 97.303,
+      "full_node_displacement": 1664.812,
+      "incremental_node_displacement": 0.0,
+      "affected_edges": 0,
+      "total_edges": 12,
+      "fallback": false,
+      "locked_id": "vertex-1",
+      "full_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      },
+      "incremental_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      }
+    },
+    {
+      "case": "orthogonal",
+      "scenario": "rename one state in a saved layout translated by (100,80)",
+      "full_median_ms": 77.924,
+      "incremental_median_ms": 87.473,
+      "full_node_displacement": 1408.687,
+      "incremental_node_displacement": 0.0,
+      "affected_edges": 0,
+      "total_edges": 10,
+      "fallback": false,
+      "locked_id": "vertex-1",
+      "full_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      },
+      "incremental_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      }
+    }
+  ]
+}
