@@ -160,6 +160,29 @@ async function visualChecks(browser,shell,output) {
     const before=await page.evaluate(()=>({model:current.model,layout:current.layout}));
     const first=before.model.regions[0].vertices.find(v=>v.kind==="state");
     const edge=before.model.regions[0].transitions.find(e=>e.sourceId===first.id);
+    await page.locator("#source-mapping summary").click();
+    const sourceMap={version:1,kind:"mock",modelId:before.model.id,source:"event A\nevent B",
+      mappings:[{elementId:first.id,start:0,end:7},{elementId:edge.id,start:0,end:7}],
+      diagnostics:[{start:8,end:15,message:"Mock source diagnostic"}]};
+    await page.locator("#source-map-file").setInputFiles({name:"map.json",mimeType:"application/json",
+      buffer:Buffer.from(JSON.stringify(sourceMap))});
+    await page.waitForFunction(()=>document.querySelector("#mapped-source").value==="event A\nevent B");
+    await page.evaluate(()=>{
+      document.querySelector("#mapped-source").setSelectionRange(0,7);
+      return selectMappedSource();
+    });
+    assert(await page.locator("#drawing .source-mapped").count()>=2);
+    await page.evaluate(id=>selectItem(id,"vertices"),first.id);
+    assert.equal(await page.locator("#mapped-source").evaluate(element=>element.selectionStart),0);
+    assert.deepEqual(await page.evaluate(()=>({model:current.model,layout:current.layout})),before);
+    await page.locator("#source-map-diagnostics button").click();
+    assert.equal(await page.locator("#mapped-source").evaluate(element=>element.selectionStart),8);
+    const invalidMap={...sourceMap,mappings:[{elementId:first.id,start:0,end:99999}]};
+    await page.locator("#source-map-file").setInputFiles({name:"bad.json",mimeType:"application/json",
+      buffer:Buffer.from(JSON.stringify(invalidMap))});
+    await page.waitForFunction(()=>document.querySelector("#source-map-status").textContent.includes("Invalid source range"));
+    await page.locator("#source-map-clear").click();
+    await page.locator("#source-mapping summary").click();
     await page.screenshot({path:path.join(output,"visual-before.png"),fullPage:true});
     await doubleClickObject(page,first.id);
     await page.locator('#inline-editor input[name="displayName"]').fill("Ready Ω");
