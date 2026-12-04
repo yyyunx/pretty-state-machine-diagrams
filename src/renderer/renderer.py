@@ -87,7 +87,7 @@ def _index_model(model: dict) -> tuple[dict, dict, dict]:
     return vertices, regions, transitions
 
 
-def validate_pair(model: dict, layout: dict) -> None:
+def validate_pair(model: dict, layout: dict, *, strict_boundary: bool = False) -> None:
     vertices, regions, transitions = _index_model(model)
     if not isinstance(layout, dict) or layout.get("schemaVersion") != model.get("schemaVersion"):
         raise RenderError("model and layout schemaVersion do not match")
@@ -137,6 +137,23 @@ def validate_pair(model: dict, layout: dict) -> None:
             _point(point, f"layout.edges.{edge_id}.points")
         if "labelBounds" in placement:
             _box(placement["labelBounds"], f"layout.edges.{edge_id}.labelBounds")
+    def check_boundary(region, parent=None):
+        for vertex in region["vertices"]:
+            if parent and vertex.get("pseudostateKind") in ("entryPoint", "exitPoint"):
+                node = layout["nodes"][vertex["id"]]["bounds"]
+                owner = layout["nodes"][parent]["bounds"]
+                cx, cy = node["x"]+node["width"]/2, node["y"]+node["height"]/2
+                x, y = owner["x"], owner["y"]
+                right, bottom = x+owner["width"], y+owner["height"]
+                on_vertical = min(abs(cx-x), abs(cx-right)) <= .1 and y-.1 <= cy <= bottom+.1
+                on_horizontal = min(abs(cy-y), abs(cy-bottom)) <= .1 and x-.1 <= cx <= right+.1
+                if not (on_vertical or on_horizontal):
+                    raise RenderError(f"connection point {vertex['id']!r} is disconnected from owner {parent!r}")
+            for child in vertex.get("regions", ()):
+                check_boundary(child, vertex["id"])
+    if strict_boundary:
+        for region in model["regions"]:
+            check_boundary(region)
 
 
 class _SVG:
@@ -336,8 +353,10 @@ class _SVG:
         return "\n".join(self.out)
 
 
-def render(model: dict, layout: dict, *, teacher: bool = False) -> str:
+def render(model: dict, layout: dict, *, teacher: bool = False, strict_boundary: bool = False) -> str:
     """Render a complete, standalone SVG string from a paired model and layout."""
+    if strict_boundary:
+        validate_pair(model, layout, strict_boundary=True)
     return _SVG(model, layout, teacher=teacher).build()
 
 
