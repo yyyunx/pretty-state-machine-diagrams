@@ -56,7 +56,7 @@ def _require(condition, message):
 def run_case(case, *, adapter=None, layout_engine=layout, renderer=render, output=None):
     """Adapters implement adapt(source); geometry and renderer can be supplied separately."""
     name = case["id"]
-    _require(case["status"] in ("mock-regression", "mock-diagnostic"),
+    _require(case["status"] in ("mock-regression", "mock-diagnostic", "smd-regression"),
              "Only executable regression cases can run.")
 
     def load():
@@ -77,7 +77,10 @@ def run_case(case, *, adapter=None, layout_engine=layout, renderer=render, outpu
                 return {"diagnostics": actual}
             raise AssertionError("Converter accepted an unresolved fixture.")
         return _stage(name, "converter", check_diagnostic)
-    model = _stage(name, "converter", lambda: (adapter or MockConverterAdapter()).adapt(source))
+    model = _stage(name, "converter", lambda: (
+        source if case["status"] == "smd-regression" and adapter is None
+        else (adapter or MockConverterAdapter()).adapt(source)
+    ))
 
     def check_model():
         validate_model(model, uml=True)
@@ -124,6 +127,12 @@ def run_case(case, *, adapter=None, layout_engine=layout, renderer=render, outpu
         _require(not anonymous.intersection(visible), "An anonymous element exposes an internal ID.")
         for edge in tree.iter(SVG + "polyline"):
             _require(edge.get("marker-end") is not None, "Transition arrow is missing.")
+        internal_ids = {item["id"] for vertex in nodes.values()
+                        for item in vertex.get("internalTransitions", ())}
+        _require(not internal_ids.intersection(geometry["edges"]), "Internal transition routed externally.")
+        if internal_ids:
+            _require(any(element.get("data-compartment") == "internal-transitions"
+                         for element in tree.iter()), "Internal transition compartment missing.")
         _require(model == original, "Renderer mutated the semantic model.")
 
     _stage(name, "renderer", check_svg)
@@ -159,4 +168,4 @@ if __name__ == "__main__":
             print(f"{case['id']}: PENDING ({case['owner']}) {case['reason']}")
             continue
         run_case(case, output=args.output)
-        print(f"{case['id']}: PASS (explicit Mock regression)")
+        print(f"{case['id']}: PASS ({case['status']})")
