@@ -55,7 +55,9 @@ jobs:
           name: group-f-browser-diagrams-${{ matrix.playwright }}
           path: integration-output/browser/
   package:
-    runs-on: ${{ matrix.os }}
+    # Keep the required check names; use the same macOS 26 on the Intel pool.
+    # The ARM64 macos-latest pool repeatedly cancelled jobs before assignment.
+    runs-on: ${{ matrix.os == 'macos-latest' && 'macos-26-intel' || matrix.os }}
     strategy:
       fail-fast: false
       matrix:

@@ -58,3 +58,7 @@ python -m tests.integration.golden
 ```
 
 `PLAYWRIGHT_MODULE` 可指向既有套件，`PLAYWRIGHT_BROWSERS_PATH` 可指定已安裝瀏覽器。外部 SVG 與圖像保存至忽略的 integration-output；未將 D/E 原始碼或內嵌樣式複製進產品。Browser compatibility 以 CI 的 Chromium／Firefox／Edge／WebKit 驗收為準；原生 Safari capability check 不等同所有 Safari 裝置通過。
+
+## CI runner 可重現性
+
+最後整合時，GitHub 的 macOS ARM64 runner 容量不足，macOS 打包 job 在兩次嘗試均未取得 runner 即取消。改用官方 [macOS 26 Intel image](https://github.com/actions/runner-images#available-images)，維持 macOS 26、原生 Safari、原有測試命令、所有必要 check 名稱與分支保護。Ubuntu／Windows 不變。最終 macOS CI 的架構為 x64，不據此宣稱 Apple Silicon 原生套件已重新驗收；產品程式及效能量測來源未因 runner 修正改變。
