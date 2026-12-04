@@ -6,6 +6,7 @@
 <title>Pretty State Machine Diagrams | Group F</title>
 <link rel="stylesheet" href="/app.css">
 <script src="/camera.js" defer></script>
+<script src="/source-map.js" defer></script>
 <script src="/app.js" defer></script>
 <script src="/editor.js" defer></script>
 <script src="/visual.js" defer></script>
@@ -51,6 +52,15 @@
     <button id="discard-json" type="button">放棄 JSON 草稿</button>
     <p id="json-status" role="status"></p>
     <textarea id="source" spellcheck="false" autocomplete="off" placeholder="貼上 SMD 或已解析的 Mock Converter JSON"></textarea>
+    <details id="source-mapping"><summary>Mock 原始文字定位</summary>
+      <label for="source-map-file">Mock Source Map JSON</label>
+      <input id="source-map-file" type="file" accept=".json,application/json">
+      <label for="mapped-source">原始文字（Mock，唯讀）</label>
+      <textarea id="mapped-source" readonly spellcheck="false"></textarea>
+      <button id="source-map-clear" type="button">清除來源對照</button>
+      <p id="source-map-status" role="status"></p>
+      <ul id="source-map-diagnostics"></ul>
+    </details>
     <details id="json-diff" hidden><summary>最近修改的 JSON 欄位</summary><ul id="json-changes"></ul></details>
     <div class="paired">
       <div><label for="algorithm">排版引擎</label><select id="algorithm">

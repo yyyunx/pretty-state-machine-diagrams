@@ -145,3 +145,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;background:var(
 #delete-items {max-height:40vh;overflow:auto;}
 
 .alignment-guide {position:absolute;background:#c653a1;pointer-events:none}.alignment-guide.x {top:0;bottom:0;width:1px}.alignment-guide.y {left:0;right:0;height:1px}
+:is([data-node-id],[data-node-label-id],[data-edge-id]).source-mapped {
+  filter:drop-shadow(0 0 4px #d97900);
+}
+#mapped-source { min-height:110px; }

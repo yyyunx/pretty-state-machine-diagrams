@@ -47,7 +47,117 @@ let busy = false;
 let displayed = null;
 let focused = null;
 let inputEpoch = 0;
+let sourceMapping = null;
+let sourceMappedIds = new Set();
 const ns = "http://www.w3.org/2000/svg";
+
+function sourceOwner(id) {
+  if (!current) return null;
+  function walk(region) {
+    if (region.id===id) return {id,field:"regions"};
+    for (const edge of region.transitions) if (edge.id===id) return {id,field:"transitions"};
+    for (const vertex of region.vertices) {
+      if (vertex.id===id || (vertex.internalTransitions || []).some(item=>item.id===id))
+        return {id:vertex.id,field:"vertices"};
+      for (const child of vertex.regions || []) {
+        const found=walk(child);
+        if (found) return found;
+      }
+    }
+    return null;
+  }
+  for (const region of current.model.regions) {
+    const found=walk(region);
+    if (found) return found;
+  }
+  return null;
+}
+
+function usableSourceMap() {
+  return sourceMapping && current && sourceMapping.modelId===current.model.id;
+}
+
+function highlightSourceElements() {
+  if (!usableSourceMap()) sourceMappedIds.clear();
+  const owners=new Set([...sourceMappedIds].map(id=>sourceOwner(id)?.id).filter(Boolean));
+  for (const item of drawing.querySelectorAll("[data-node-id],[data-node-label-id],[data-edge-id],[data-region-id]"))
+    item.classList.toggle("source-mapped",owners.has(
+      item.dataset.nodeId || item.dataset.nodeLabelId || item.dataset.edgeId || item.dataset.regionId));
+}
+
+function locateSource(id) {
+  if (!sourceMapping) return;
+  if (!usableSourceMap()) {
+    sourceMappedIds.clear();
+    el("source-map-status").textContent=tr("來源對照屬於其他模型，請重新載入。");
+    highlightSourceElements();
+    return;
+  }
+  let ranges=MockSourceMap.rangesFor(sourceMapping,id);
+  if (!ranges.length) ranges=sourceMapping.mappings.filter(item=>sourceOwner(item.elementId)?.id===id);
+  if (!ranges.length) {
+    sourceMappedIds.clear();
+    el("source-map-status").textContent=tr("此元素沒有來源位置。");
+  } else {
+    const first=ranges[0];
+    el("source-mapping").open=true;
+    el("mapped-source").setSelectionRange(first.start,first.end);
+    sourceMappedIds=new Set(MockSourceMap.idsAt(sourceMapping,first.start,first.end));
+    el("source-map-status").textContent="Mock · "+ranges.length+" source range(s)";
+  }
+  highlightSourceElements();
+}
+
+async function selectMappedSource() {
+  if (!usableSourceMap()) return;
+  const text=el("mapped-source");
+  const ids=MockSourceMap.idsAt(sourceMapping,text.selectionStart,text.selectionEnd);
+  sourceMappedIds=new Set(ids);
+  const owner=ids.map(sourceOwner).find(Boolean);
+  if (owner && owner.field!=="regions") await locateItem(owner.id,owner.field);
+  sourceMappedIds=new Set(ids);
+  el("source-map-status").textContent=ids.length ? "Mock · "+ids.length+" mapped element(s)" :
+    tr("這段原文沒有圖形對應。");
+  highlightSourceElements();
+}
+
+el("mapped-source").addEventListener("mouseup",selectMappedSource);
+el("mapped-source").addEventListener("keyup",selectMappedSource);
+el("source-map-file").addEventListener("change",async event=>{
+  const file=event.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size>1024*1024) throw new Error("Source map exceeds 1 MiB.");
+    const map=MockSourceMap.validate(JSON.parse(await file.text()));
+    if (!current || map.modelId!==current.model.id) throw new Error("Source map modelId does not match the current model.");
+    sourceMapping=map;
+    sourceMappedIds.clear();
+    el("mapped-source").value=map.source;
+    const list=el("source-map-diagnostics");
+    list.replaceChildren();
+    const missing=map.mappings.filter(item=>!sourceOwner(item.elementId));
+    for (const item of map.diagnostics || []) {
+      const row=document.createElement("li"),button=document.createElement("button");
+      button.type="button";button.textContent=item.message;
+      button.addEventListener("click",()=>{
+        el("mapped-source").focus();
+        el("mapped-source").setSelectionRange(item.start,item.end);
+        selectMappedSource();
+      });
+      row.append(button);list.append(row);
+    }
+    el("source-map-status").textContent="Mock · "+map.mappings.length+" mapping(s) · "+missing.length+" missing element(s)";
+    highlightSourceElements();
+  } catch (error) { el("source-map-status").textContent=error.message; }
+  event.target.value="";
+});
+el("source-map-clear").addEventListener("click",()=>{
+  sourceMapping=null;sourceMappedIds.clear();
+  el("mapped-source").value="";
+  el("source-map-diagnostics").replaceChildren();
+  el("source-map-status").textContent="";
+  highlightSourceElements();
+});
 
 function status(message) {
   el("status").textContent = tr(message);
@@ -274,6 +384,7 @@ function selectItem(id, field, extend=false) {
   highlight();
   editorControls();
   if (window.visualEditorReady) refreshVisual();
+  locateSource(id);
 }
 
 function highlight() {
@@ -288,6 +399,7 @@ function highlight() {
       : transition && (transition.sourceId===focused.id || transition.targetId===focused.id));
     edge.classList.toggle("related-edge",!!related);
   }
+  highlightSourceElements();
 }
 
 function tree() {
