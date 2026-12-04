@@ -1,6 +1,6 @@
 """Group F's experimental Semantic Model API."""
 
-from .adapter import ConverterAdapter, MockConverterAdapter, transform_model
+from .adapter import ConverterAdapter, MockConverterAdapter, ResolvedModelAdapter, transform_model
 from .model import Diagnostic, InternalIdGenerator, ModelError, build_model, serialize_model, validate_model
 
 __all__ = [
@@ -8,6 +8,7 @@ __all__ = [
     "Diagnostic",
     "InternalIdGenerator",
     "MockConverterAdapter",
+    "ResolvedModelAdapter",
     "ModelError",
     "build_model",
     "serialize_model",
