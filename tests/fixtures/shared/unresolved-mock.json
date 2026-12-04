@@ -1,0 +1,15 @@
+{
+  "input": {
+    "kind": "unresolved",
+    "operator": "seq",
+    "sourceText": "i1 seq i2"
+  },
+  "expectedDiagnostics": [
+    {
+      "code": "unresolved-semantic",
+      "path": "/operator",
+      "severity": "error",
+      "source_text": "i1 seq i2"
+    }
+  ]
+}
