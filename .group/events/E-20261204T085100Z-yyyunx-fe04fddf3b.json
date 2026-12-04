@@ -1,0 +1,17 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T085100Z-yyyunx-fe04fddf3b",
+  "event_type": "finding",
+  "group_id": "F",
+  "person_id": "yyyunx",
+  "created_at": "2026-12-04T08:51:00.957366Z",
+  "related_events": [
+    "E-20261204T084236Z-yyyunx-7caa7f76ad"
+  ],
+  "evidence": [
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47299814511",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47299814480",
+    "https://yyyunx.github.io/pretty-state-machine-diagrams/"
+  ],
+  "summary": "Base integration 完成：PR #12、#14、#21 依序以 Merge Commit 合併，main b2c5432。對此 SHA 重新驗證110項全部通過，Golden四組模型及一組診斷通過。main CI、Pages deploy、Chromium/Firefox/WebKit公開站驗收全部通過，Require approvals已恢復1且保留其餘保護。FINAL Candidate E-20261204T084236Z-yyyunx-7caa7f76ad 綁定此SHA並在本人people分支發布，待人類檢視；#15/#17仍開啟、跨組語意尚待本人確認。"
+}
