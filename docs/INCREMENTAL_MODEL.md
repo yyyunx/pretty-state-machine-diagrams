@@ -31,4 +31,4 @@ JSON Bridge／Worker／本機 HTTP 可用 `incremental` action，傳入 source�
 
 僅葉 State 的 `displayName` 改變時，先確認其餘模型完全相同、原框能容納新文字，再以既有座標執行完整場景驗證，保留全部路徑與鎖定位置。回傳 `edit.strategy="rename-only"`、`affected=0`。文字太長、碰撞、行為／端點／階層等變更均回到原 transaction，不使用這條捷徑。原始資料與警告保留。
 
-同機重跑三個固定案例，更新中位數由 26.278／83.952／66.958 ms 降至 16.620／48.777／44.379 ms；仍比該輪完整自動排版慢，但保存位移皆為 0。這是特定改名情境的成果，不能推論所有局部編輯都較快。[完整環境與前後資料](../benchmarks/competitive/REPORT.md)
+首次同機重跑三個固定案例，更新中位數由 26.278／83.952／66.958 ms 降至 16.620／48.777／44.379 ms；仍比該輪完整自動排版慢，但保存位移皆為 0。最終補回 `provenance` 與 `created` 回應欄位，第二輪時間、來源 SHA 與第一輪資料一併保留。這是特定改名情境的成果，不能推論所有局部編輯都較快。[完整環境與前後資料](../benchmarks/competitive/REPORT.md)

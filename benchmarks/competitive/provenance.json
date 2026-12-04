@@ -3,7 +3,7 @@
   "F_main_before": "b2c5432e1540160a305f31ec542719ba9d22529a",
   "D": "08c5c43de93e107c8ac62381b527b637e3540752",
   "E": "4a4e5ad09670e1d1d577273c15ac5e9fec49cb35",
-  "note": "F-before is the locally validated six-PR integration candidate; formal main integration is ongoing.",
+  "note": "F-before content exactly matches the formal main after PR #22-#27 merge commits; baseline branch preserves the original reproducible snapshot.",
   "after_source_sha256": {
     "src/renderer/renderer.py": "1e2c0d3bcd9ee624c36684af1c642432b691cfad9909905c76fdf42cef2a8f3e",
     "pretty_smd/incremental.py": "e4f3b49eb970e5406d8e72454f2e5f4baac50300925f1460ddaf6dab11a186c8",
@@ -12,5 +12,49 @@
   },
   "license": "No LICENSE/COPYING/reuse grant found in D/E inspected trees. No D/E source copied into F.",
   "after_source_commit": "b67fddca88b9584812a6ff355be2c3f3b486264b",
-  "hash_encoding": "Canonical git blob bytes (UTF-8/LF), independent of checkout CRLF."
+  "hash_encoding": "Canonical git blob bytes (UTF-8/LF), independent of checkout CRLF.",
+  "compatibility_fix_commit": "ac1dd04079d957591632e812df42f308ea0792c5",
+  "final_incremental_measurement": "incremental-final.json",
+  "compatibility_fix": "Preserves empty provenance/created response fields in rename-only result; original pipeline timings remain attributed to after_source_commit.",
+  "final_source_sha256": {
+    "src/renderer/renderer.py": "1e2c0d3bcd9ee624c36684af1c642432b691cfad9909905c76fdf42cef2a8f3e",
+    "pretty_smd/incremental.py": "0b44aab6e7f6742507154f9472278978e7cce72b53856bf2ebfc702785d221c8",
+    "pretty_smd/static/source-map.js": "50eef0a2bf1271e4298af36dbb99f3dd96d55958b9385664bd11a96f9f48db20",
+    "pretty_smd/static/app.js": "9f0805e53e9d1d3fd1497fcac2fbd911175e1e5f945d8b5596fbf1f366402693"
+  },
+  "F_phase2_main": "5489d63e0a8ecd56dd06134381a64281fcd8fe5f",
+  "baseline_tree": "8a208f8517f849a68bf5cd71d180a05fab97d44c",
+  "formal_baseline_tree": "8a208f8517f849a68bf5cd71d180a05fab97d44c",
+  "phase2_merges": [
+    {
+      "number": 22,
+      "sha": "1ada231adf51559c092cbe8eda7c188123dba7d8",
+      "tested_head": "213a254f5354ffe86582743cf7e643a933f98dc7"
+    },
+    {
+      "number": 23,
+      "sha": "7c392156515d398ff376f6ea3ba4fd8858d13842",
+      "tested_head": "038dc372b67744ffc807eef80604338d7534e3ea"
+    },
+    {
+      "number": 24,
+      "sha": "43be0e64bbaba89dfa0c38666d27001d4b88da79",
+      "tested_head": "46720cdd32fa03857880e5a3e7a9082dcffd8194"
+    },
+    {
+      "number": 25,
+      "sha": "55c1a98ec269bfcbbd3f4a630a91c566a3201b4c",
+      "tested_head": "3eeda8e3a1a763b401418c4692ee544e2d889d2b"
+    },
+    {
+      "number": 26,
+      "sha": "400a98f9a02499f037dbe71d9867894fb5fd1121",
+      "tested_head": "21a5ebd755c3b7eee09992813aa2523fb1cc508b"
+    },
+    {
+      "number": 27,
+      "sha": "5489d63e0a8ecd56dd06134381a64281fcd8fe5f",
+      "tested_head": "7d9ccfdbc9f97a7242d6df3690ca029d455a6faf"
+    }
+  ]
 }
