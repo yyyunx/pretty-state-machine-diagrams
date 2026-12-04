@@ -5,7 +5,7 @@
     {
       "case": "bidirectional",
       "group": "D",
-      "median_ms": 1.0999999642372131,
+      "median_ms": 0.8999999761581421,
       "textBoxIntersections": 0,
       "textElements": 8,
       "diagnostics": [],
@@ -14,7 +14,7 @@
     {
       "case": "bidirectional",
       "group": "E",
-      "median_ms": 0.7000000476837158,
+      "median_ms": 0.7999999523162842,
       "textBoxIntersections": 0,
       "textElements": 8,
       "diagnostics": [],
@@ -23,7 +23,7 @@
     {
       "case": "bidirectional",
       "group": "F-before",
-      "median_ms": 1.699999988079071,
+      "median_ms": 1,
       "textBoxIntersections": 0,
       "textElements": 8,
       "diagnostics": [],
@@ -32,7 +32,7 @@
     {
       "case": "bidirectional",
       "group": "F-after",
-      "median_ms": 1.800000011920929,
+      "median_ms": 1,
       "textBoxIntersections": 0,
       "textElements": 8,
       "diagnostics": [],
@@ -41,7 +41,7 @@
     {
       "case": "cycle",
       "group": "D",
-      "median_ms": 0.8999999761581421,
+      "median_ms": 0.699999988079071,
       "textBoxIntersections": 0,
       "textElements": 8,
       "diagnostics": [],
@@ -50,7 +50,7 @@
     {
       "case": "cycle",
       "group": "E",
-      "median_ms": 1.2999999523162842,
+      "median_ms": 0.699999988079071,
       "textBoxIntersections": 0,
       "textElements": 8,
       "diagnostics": [],
@@ -59,7 +59,7 @@
     {
       "case": "cycle",
       "group": "F-before",
-      "median_ms": 1.5,
+      "median_ms": 1.0999999642372131,
       "textBoxIntersections": 0,
       "textElements": 8,
       "diagnostics": [],
@@ -68,7 +68,7 @@
     {
       "case": "cycle",
       "group": "F-after",
-      "median_ms": 1.2000000476837158,
+      "median_ms": 1.199999988079071,
       "textBoxIntersections": 0,
       "textElements": 8,
       "diagnostics": [],
@@ -82,7 +82,7 @@
     {
       "case": "linear",
       "group": "D",
-      "median_ms": 0.800000011920929,
+      "median_ms": 0.7999999523162842,
       "textBoxIntersections": 0,
       "textElements": 4,
       "diagnostics": [],
@@ -91,7 +91,7 @@
     {
       "case": "linear",
       "group": "E",
-      "median_ms": 0.7000000476837158,
+      "median_ms": 1.0999999642372131,
       "textBoxIntersections": 0,
       "textElements": 5,
       "diagnostics": [
@@ -102,7 +102,7 @@
     {
       "case": "linear",
       "group": "F-before",
-      "median_ms": 0.8999999761581421,
+      "median_ms": 0.40000003576278687,
       "textBoxIntersections": 0,
       "textElements": 5,
       "diagnostics": [],
@@ -111,7 +111,7 @@
     {
       "case": "linear",
       "group": "F-after",
-      "median_ms": 1,
+      "median_ms": 0.5,
       "textBoxIntersections": 0,
       "textElements": 5,
       "diagnostics": [],
@@ -120,7 +120,7 @@
     {
       "case": "multilingual",
       "group": "D",
-      "median_ms": 0.699999988079071,
+      "median_ms": 0.5,
       "textBoxIntersections": 0,
       "textElements": 3,
       "diagnostics": [],
@@ -129,7 +129,7 @@
     {
       "case": "multilingual",
       "group": "E",
-      "median_ms": 0.7000000476837158,
+      "median_ms": 0.5,
       "textBoxIntersections": 0,
       "textElements": 3,
       "diagnostics": [],
@@ -138,7 +138,7 @@
     {
       "case": "multilingual",
       "group": "F-before",
-      "median_ms": 1,
+      "median_ms": 0.6000000238418579,
       "textBoxIntersections": 0,
       "textElements": 3,
       "diagnostics": [],
@@ -147,7 +147,7 @@
     {
       "case": "multilingual",
       "group": "F-after",
-      "median_ms": 1,
+      "median_ms": 0.699999988079071,
       "textBoxIntersections": 0,
       "textElements": 3,
       "diagnostics": [],
@@ -171,7 +171,7 @@
     {
       "case": "resolvedBranch",
       "group": "D",
-      "median_ms": 0.699999988079071,
+      "median_ms": 0.5,
       "textBoxIntersections": 0,
       "textElements": 4,
       "diagnostics": [],
@@ -180,7 +180,7 @@
     {
       "case": "resolvedBranch",
       "group": "E",
-      "median_ms": 0.699999988079071,
+      "median_ms": 0.5,
       "textBoxIntersections": 0,
       "textElements": 4,
       "diagnostics": [],
@@ -189,7 +189,7 @@
     {
       "case": "resolvedBranch",
       "group": "F-before",
-      "median_ms": 0.800000011920929,
+      "median_ms": 0.5,
       "textBoxIntersections": 0,
       "textElements": 4,
       "diagnostics": [],
@@ -198,7 +198,7 @@
     {
       "case": "resolvedBranch",
       "group": "F-after",
-      "median_ms": 0.8999999761581421,
+      "median_ms": 0.40000003576278687,
       "textBoxIntersections": 0,
       "textElements": 4,
       "diagnostics": [],
@@ -207,7 +207,7 @@
     {
       "case": "self-loop",
       "group": "D",
-      "median_ms": 0.5999999642372131,
+      "median_ms": 0.30000001192092896,
       "textBoxIntersections": 0,
       "textElements": 5,
       "diagnostics": [],
@@ -216,7 +216,7 @@
     {
       "case": "self-loop",
       "group": "E",
-      "median_ms": 0.800000011920929,
+      "median_ms": 0.19999998807907104,
       "textBoxIntersections": 0,
       "textElements": 5,
       "diagnostics": [],
@@ -225,7 +225,7 @@
     {
       "case": "self-loop",
       "group": "F-before",
-      "median_ms": 0.800000011920929,
+      "median_ms": 0.30000001192092896,
       "textBoxIntersections": 0,
       "textElements": 5,
       "diagnostics": [],
@@ -234,7 +234,7 @@
     {
       "case": "self-loop",
       "group": "F-after",
-      "median_ms": 0.800000011920929,
+      "median_ms": 0.30000001192092896,
       "textBoxIntersections": 0,
       "textElements": 5,
       "diagnostics": [],
@@ -248,7 +248,7 @@
     {
       "case": "synthetic-12",
       "group": "D",
-      "median_ms": 1.800000011920929,
+      "median_ms": 0.699999988079071,
       "textBoxIntersections": 0,
       "textElements": 25,
       "diagnostics": [],
@@ -257,7 +257,7 @@
     {
       "case": "synthetic-12",
       "group": "E",
-      "median_ms": 2.199999988079071,
+      "median_ms": 0.800000011920929,
       "textBoxIntersections": 0,
       "textElements": 25,
       "diagnostics": [],
@@ -266,7 +266,7 @@
     {
       "case": "synthetic-12",
       "group": "F-before",
-      "median_ms": 2.399999976158142,
+      "median_ms": 0.8999999761581421,
       "textBoxIntersections": 0,
       "textElements": 25,
       "diagnostics": [],
@@ -275,7 +275,7 @@
     {
       "case": "synthetic-12",
       "group": "F-after",
-      "median_ms": 2.899999976158142,
+      "median_ms": 1.199999988079071,
       "textBoxIntersections": 0,
       "textElements": 25,
       "diagnostics": [],
@@ -284,7 +284,7 @@
     {
       "case": "synthetic-28",
       "group": "D",
-      "median_ms": 5.399999976158142,
+      "median_ms": 1.7999999523162842,
       "textBoxIntersections": 0,
       "textElements": 60,
       "diagnostics": [],
@@ -293,35 +293,35 @@
     {
       "case": "synthetic-28",
       "group": "E",
+      "median_ms": 1.2999999523162842,
+      "textBoxIntersections": 0,
+      "textElements": 60,
+      "diagnostics": [],
+      "timedOperation": "renderer + SVG insertion + style/layout"
+    },
+    {
+      "case": "synthetic-28",
+      "group": "F-before",
+      "median_ms": 2.400000035762787,
+      "textBoxIntersections": 0,
+      "textElements": 60,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "synthetic-28",
+      "group": "F-after",
+      "median_ms": 1.9000000357627869,
+      "textBoxIntersections": 0,
+      "textElements": 60,
+      "diagnostics": [],
+      "timedOperation": "pre-generated SVG parse + style/layout"
+    },
+    {
+      "case": "synthetic-48",
+      "group": "D",
       "median_ms": 2.5,
       "textBoxIntersections": 0,
-      "textElements": 60,
-      "diagnostics": [],
-      "timedOperation": "renderer + SVG insertion + style/layout"
-    },
-    {
-      "case": "synthetic-28",
-      "group": "F-before",
-      "median_ms": 7.699999988079071,
-      "textBoxIntersections": 0,
-      "textElements": 60,
-      "diagnostics": [],
-      "timedOperation": "pre-generated SVG parse + style/layout"
-    },
-    {
-      "case": "synthetic-28",
-      "group": "F-after",
-      "median_ms": 4.699999988079071,
-      "textBoxIntersections": 0,
-      "textElements": 60,
-      "diagnostics": [],
-      "timedOperation": "pre-generated SVG parse + style/layout"
-    },
-    {
-      "case": "synthetic-48",
-      "group": "D",
-      "median_ms": 8.300000011920929,
-      "textBoxIntersections": 0,
       "textElements": 104,
       "diagnostics": [],
       "timedOperation": "renderer + SVG insertion + style/layout"
@@ -329,7 +329,7 @@
     {
       "case": "synthetic-48",
       "group": "E",
-      "median_ms": 6.300000011920929,
+      "median_ms": 1.699999988079071,
       "textBoxIntersections": 0,
       "textElements": 104,
       "diagnostics": [],
@@ -338,7 +338,7 @@
     {
       "case": "synthetic-48",
       "group": "F-before",
-      "median_ms": 8.5,
+      "median_ms": 4.300000011920929,
       "textBoxIntersections": 0,
       "textElements": 104,
       "diagnostics": [],
@@ -347,7 +347,7 @@
     {
       "case": "synthetic-48",
       "group": "F-after",
-      "median_ms": 8.699999988079071,
+      "median_ms": 3.900000035762787,
       "textBoxIntersections": 0,
       "textElements": 104,
       "diagnostics": [],

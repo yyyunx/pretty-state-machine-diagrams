@@ -15,9 +15,15 @@ function adapt({model,layout}) {
   const el={width:layout.viewport.x+layout.viewport.width,height:layout.viewport.y+layout.viewport.height,vertices:{},transitions:{}};
   for(const v of region.vertices) {
     const b=layout.nodes[v.id].bounds,g={...b};
-    const behaviors=[];
-    for(const key of ["entry","do","exit"]) for(const text of v.behaviors?.[key]||[]) behaviors.push(`${key} / ${text}`);
-    if(v.behaviors?.defer?.length) behaviors.push(`defer ${v.behaviors.defer.join(", ")}`);
+    const behaviors=[],dBehaviors=[];
+    for(const key of ["entry","do","exit"]) for(const text of v.behaviors?.[key]||[]) {
+      behaviors.push(`${key} / ${text}`);
+      dBehaviors.push({kind:key,expression:text});
+    }
+    if(v.behaviors?.defer?.length) {
+      behaviors.push(`defer ${v.behaviors.defer.join(", ")}`);
+      dBehaviors.push({kind:"defer",event:v.behaviors.defer.join(", ")});
+    }
     const kind=v.kind==="state"?"simple":v.kind==="final"?"final":pseudo[v.pseudostateKind]||v.pseudostateKind;
     vertices.push({id:v.id,kind,...(v.displayName===undefined?{}:{name:v.displayName}),...(behaviors.length?{behaviors}:{})});
     if(v.displayName && !["state","composite","submachine"].includes(v.kind)) {
@@ -25,7 +31,7 @@ function adapt({model,layout}) {
       g.nameAnchor={x:lb.x+lb.width/2,y:lb.y+lb.height/2};
     }
     el.vertices[v.id]=g;
-    if(v.kind==="state") states.push({id:v.id,kind:"simple",...b,name:v.displayName,behaviors});
+    if(v.kind==="state") states.push({id:v.id,kind:"simple",...b,name:v.displayName,behaviors:dBehaviors});
     else pseudostates.push({id:v.id,type:v.kind==="final"?"final":v.pseudostateKind,
       x:b.x+b.width/2,y:b.y+b.height/2,radius:Math.min(b.width,b.height)/2,
       width:b.width,height:b.height,name:v.displayName});
@@ -67,7 +73,9 @@ async function main(){
       for(const group of ["D","E","F-before","F-after"]) {
         const fsvg=group.startsWith("F-")?await fs.readFile(path.join(input,"..",group==="F-before"?"before":"after",name+".svg"),"utf8"):null;
         const result=await page.evaluate(({group,converted,fsvg})=>{
-          const host=document.createElement("div");document.body.replaceChildren(host);
+          const host=document.createElement("div");
+          host.style.width=converted.D.width+"px";
+          document.body.replaceChildren(host);
           const times=[];let svg,diagnostics=[];
           for(let i=0;i<26;i++) {
             const started=performance.now();
