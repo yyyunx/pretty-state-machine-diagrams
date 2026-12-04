@@ -15,6 +15,13 @@ class ConverterAdapter(Protocol):
         ...
 
 
+class ResolvedModelAdapter:
+    """Consume an explicitly supplied SMD model without inferring PA semantics."""
+
+    def adapt(self, source: object) -> Model:
+        return build_model(source)
+
+
 def transform_model(source: object, adapter: ConverterAdapter) -> Model:
     """Build a validated model from a Converter adapter's explicit draft."""
     return build_model(adapter.adapt(source))
