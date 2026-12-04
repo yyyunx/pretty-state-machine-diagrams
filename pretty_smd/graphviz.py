@@ -4,7 +4,7 @@ import json
 import math
 import subprocess
 
-from src.geometry import anchor, box, point, rect, text_lines, text_width, transition_text
+from src.geometry import anchor, box, point, rect, text_lines, text_width, transition_text, vertex_title
 from src.layout.engine import LayoutOptions, _Placement, _label_size
 from src.layout.quality import model_index
 
@@ -48,7 +48,7 @@ def graphviz_layout(model, executable, *, timeout=8):
     command = ["digraph Layout {", "graph [rankdir=LR, splines=polyline, nodesep=0.65, ranksep=0.89];",
                'node [label="",fixedsize=true];']
     for identifier,node in vertices.items():
-        if node["kind"]=="state":
+        if node["kind"] in ("state","submachine"):
             w,h = measuring.size_vertex(identifier)
             shape = "box"
         else:
@@ -86,12 +86,12 @@ def graphviz_layout(model, executable, *, timeout=8):
     for placed in data.get("objects",()):
         key = reversed_keys[placed["name"]]
         node = vertices[key]
-        width,height = (measuring.size_vertex(key) if node["kind"]=="state"
+        width,height = (measuring.size_vertex(key) if node["kind"] in ("state","submachine")
                         else measuring.symbol_size(node))
         x,y = coords(tuple(map(float,placed["pos"].split(","))))
         result = {"bounds":box(x-width/2,y-height/2,width,height)}
-        if node.get("displayName"):
-            lw,lh = _label_size(node["displayName"])
+        if name := vertex_title(node):
+            lw,lh = _label_size(name)
             result["labelBounds"] = box(x-lw/2,y-height/2+5,lw,lh)
         geometry["nodes"][key] = result
 

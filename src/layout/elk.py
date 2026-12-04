@@ -2,7 +2,7 @@
 
 from math import isfinite
 
-from src.geometry import anchor, box, point, rect, text_lines, text_width, transition_text
+from src.geometry import anchor, box, point, rect, text_lines, text_width, transition_text, vertex_title
 
 from .engine import LayoutError, LayoutOptions, _Placement, _label_size
 from .quality import evaluate, model_index
@@ -20,7 +20,7 @@ def elk_graph(model, options):
     keys = {key:f"n{i}" for i,key in enumerate(vertices)}
     children = []
     for key,vertex in vertices.items():
-        w,h = measuring.size_vertex(key) if vertex["kind"]=="state" else measuring.symbol_size(vertex)
+        w,h = measuring.size_vertex(key) if vertex["kind"] in ("state","submachine") else measuring.symbol_size(vertex)
         children.append({"id":keys[key],"width":w,"height":h})
     links = []
     for i,edge in enumerate(edges.values()):
@@ -77,8 +77,8 @@ def elk_geometry(model, options, external):
             x,y = _number(placed["x"]),_number(placed["y"])
             width,height = node["width"],node["height"]
             geom = layout["nodes"][key] = {"bounds":box(x,y,width,height)}
-            if vertex.get("displayName"):
-                lw,lh = _label_size(vertex["displayName"])
+            if name := vertex_title(vertex):
+                lw,lh = _label_size(name)
                 geom["labelBounds"] = box(x+(width-lw)/2,y+5,lw,lh)
         for (key,edge),link in zip(edges.items(),graph["edges"],strict=True):
             placed = placed_edges[link["id"]]

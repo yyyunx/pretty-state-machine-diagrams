@@ -17,6 +17,15 @@
 
 ## 3. 編輯與下載
 
+開啟 [巢狀正交範例](../examples/submachine-internal.smd.json)，找到 `控制 Control: Motor controller`。框內的 `sample(period)` 有 guard 和 effect，外側的 `restart` 則沿箭頭回到同一狀態。選「SVG（課堂黑白版）」下載完整階層的黑白向量圖。
+
+教師也可直接重用外部座標。
+
+~~~sh
+pretty-smd generate examples/submachine-internal.smd.json --teacher --output diagram.svg
+python -m src.renderer MODEL.json LAYOUT.json diagram.svg --teacher
+~~~
+
 勾選 **拖曳節點**後在圖上移動狀態，鬆開才重新路由。可鎖定位置，或使用 **復原**回到前一步。要保留原始階層，選 **SVG（完整階層）**。需要繼續編輯時，可下載 **工作區 JSON**，下次從工作區開啟它。
 
 可貼上或上傳 UTF-8 的 SMD JSON 或已解析 Mock JSON。正式的 Process Algebra 輸入還在等待 R、S 組 Converter。部署狀態及靜態預覽取得方式見 [建置與發布](DEPLOYMENT.md)。

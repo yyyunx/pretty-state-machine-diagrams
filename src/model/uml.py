@@ -6,7 +6,7 @@ from itertools import combinations
 from .model import Diagnostic, Model, PathParts
 
 HISTORY = ("shallowHistory", "deepHistory")
-STATE_KINDS = ("state", "composite", "final")
+STATE_KINDS = ("state", "composite", "submachine", "final")
 
 
 def _region_chain(path: PathParts) -> tuple[PathParts, ...]:

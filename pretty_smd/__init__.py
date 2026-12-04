@@ -6,12 +6,13 @@ from src.layout.budget import BudgetExceeded
 from src.layout.hybrid import analyze_graph, optimize_hybrid
 from src.layout.engine import LayoutOptions
 from src.model import ConverterAdapter, MockConverterAdapter
+from src.renderer import render
 
 __version__ = "0.3.0"
 
 __all__ = [
     "ConverterAdapter", "GenerationResult", "InputError", "LayoutOptions",
-    "MockConverterAdapter", "generate", "load_json", "prepare_model",
+    "MockConverterAdapter", "generate", "load_json", "prepare_model", "render",
     "BudgetExceeded", "OptimizationResult", "optimize",
     "analyze_graph", "optimize_hybrid",
 ]
