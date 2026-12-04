@@ -1,0 +1,17 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T074731Z-yyyunx-41a1ba9452",
+  "event_type": "finding",
+  "group_id": "F",
+  "person_id": "yyyunx",
+  "created_at": "2026-12-04T07:47:31.752224Z",
+  "related_events": [
+    "E-20261204T074518Z-yyyunx-cf90b91d9c"
+  ],
+  "evidence": [
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/21",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/issues/15",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/issues/17"
+  ],
+  "summary": "Issue #15/#17 已提交 PR #21，feature/shared-contract-golden-fixtures 85db93b。四組明確 Mock 模型與一組未決診斷可重跑，4 個待核定項目維持 pending；6 項框架測試及完整104項回歸通過。契約提案、來源與manifest均供審查，正式Converter仍是External Blocker，Schema未變更。請受影響組別回覆 Q-yyyunx-4ec9e632c0。"
+}

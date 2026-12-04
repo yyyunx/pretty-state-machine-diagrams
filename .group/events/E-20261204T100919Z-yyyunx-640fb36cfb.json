@@ -1,0 +1,20 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T100919Z-yyyunx-640fb36cfb",
+  "event_type": "finding",
+  "group_id": "F",
+  "person_id": "yyyunx",
+  "created_at": "2026-12-04T10:09:19.734037Z",
+  "related_events": [
+    "E-20261204T074518Z-yyyunx-cf90b91d9c"
+  ],
+  "evidence": [
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/22",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/23",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/24",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/25",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/26",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/27"
+  ],
+  "summary": "Phase 2六張獨立PR #22-#27已提交。#15補resolved SMD adapter；#16重查R/S並提供external-converter-blocked；#17新增UML/匿名/跨層Golden；#18Mock原文定位；#19context警告與選用邊界驗證；#20重用transaction做增量模型更新。六分支本機合併相容性122項通過，7組Golden通過。三組incremental位移0但比full慢，保留實測限制。main未改動，Issue保持開啟等待技術CI/審查及跨組本人確認。"
+}

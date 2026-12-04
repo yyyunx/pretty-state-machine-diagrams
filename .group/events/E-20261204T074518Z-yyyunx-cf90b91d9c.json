@@ -1,0 +1,12 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T074518Z-yyyunx-cf90b91d9c",
+  "event_type": "question",
+  "group_id": "F",
+  "person_id": "yyyunx",
+  "created_at": "2026-12-04T07:45:18.434550Z",
+  "related_events": [],
+  "question_id": "Q-yyyunx-4ec9e632c0",
+  "text": "Issue #15/#17 契約提案待確認。以 main c0055fe、0.1.0-draft 與既有 ConverterAdapter.adapt(source)->draft 為基線，新增四組既有明確 Mock／保存模型及分層回歸框架，不修改正式 Schema。請 R/S 以本人身分提供 Grammar 版本、可執行 commit/API、AST/IR、來源位置單位與線性／分支／巢狀正交樣本；請 F Layout/Renderer 確認 ID、階層、名稱、外部轉移 owner 及 Model+Layout 介面。PR #12/#14 仍未合併，Submachine/Internal Transition 共享映射待審查。loop/ref/非法 PA 預期保持 pending；正式 Converter 為 External Blocker。分支 feature/shared-contract-golden-fixtures，契約 docs/SHARED_CONTRACT.md。",
+  "blocking": false
+}
