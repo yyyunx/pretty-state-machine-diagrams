@@ -1,0 +1,403 @@
+{
+  "python": "3.13.12",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "repetitions": 3,
+  "cases": [
+    {
+      "case": "linear",
+      "generate_median_ms": 8.297,
+      "render_median_ms": 0.359,
+      "svg_bytes": 3588,
+      "quality": {
+        "node_overlaps": 0,
+        "label_collisions": 0,
+        "edge_crossings": 0,
+        "label_path_intersections": 0,
+        "broken_paths": 0,
+        "edge_node_intersections": 0,
+        "edge_overlap_length": 0.0,
+        "disconnected_anchors": 0,
+        "edge_bends": 0,
+        "total_edge_length": 192.48,
+        "diagram_area": 100854.16,
+        "execution_ms": 4.132,
+        "semantic_preservation": true,
+        "render_ms": 0.386,
+        "pipeline_ms": 8.288
+      }
+    },
+    {
+      "case": "resolvedBranch",
+      "generate_median_ms": 9.188,
+      "render_median_ms": 0.354,
+      "svg_bytes": 3342,
+      "quality": {
+        "node_overlaps": 0,
+        "label_collisions": 0,
+        "edge_crossings": 0,
+        "label_path_intersections": 2,
+        "broken_paths": 0,
+        "edge_node_intersections": 0,
+        "edge_overlap_length": 0.0,
+        "disconnected_anchors": 0,
+        "edge_bends": 3,
+        "total_edge_length": 314.0,
+        "diagram_area": 116201.84,
+        "execution_ms": 4.132,
+        "semantic_preservation": true,
+        "render_ms": 0.417,
+        "pipeline_ms": 9.179
+      }
+    },
+    {
+      "case": "nested",
+      "generate_median_ms": 44.177,
+      "render_median_ms": 1.037,
+      "svg_bytes": 11098,
+      "quality": {
+        "node_overlaps": 0,
+        "label_collisions": 0,
+        "edge_crossings": 0,
+        "label_path_intersections": 2,
+        "broken_paths": 0,
+        "edge_node_intersections": 0,
+        "edge_overlap_length": 0.0,
+        "disconnected_anchors": 0,
+        "edge_bends": 3,
+        "total_edge_length": 1075.44,
+        "diagram_area": 678132,
+        "execution_ms": 26.088,
+        "semantic_preservation": true,
+        "render_ms": 1.053,
+        "pipeline_ms": 37.634
+      }
+    },
+    {
+      "case": "orthogonal",
+      "generate_median_ms": 33.466,
+      "render_median_ms": 0.865,
+      "svg_bytes": 8631,
+      "quality": {
+        "node_overlaps": 0,
+        "label_collisions": 0,
+        "edge_crossings": 0,
+        "label_path_intersections": 0,
+        "broken_paths": 0,
+        "edge_node_intersections": 0,
+        "edge_overlap_length": 0.0,
+        "disconnected_anchors": 0,
+        "edge_bends": 4,
+        "total_edge_length": 1051.42,
+        "diagram_area": 384356.4,
+        "execution_ms": 20.646,
+        "semantic_preservation": true,
+        "render_ms": 0.845,
+        "pipeline_ms": 29.409
+      }
+    },
+    {
+      "case": "pseudostates",
+      "generate_median_ms": 41.2,
+      "render_median_ms": 0.877,
+      "svg_bytes": 8821,
+      "quality": {
+        "node_overlaps": 0,
+        "label_collisions": 0,
+        "edge_crossings": 2,
+        "label_path_intersections": 1,
+        "broken_paths": 0,
+        "edge_node_intersections": 0,
+        "edge_overlap_length": 1.0,
+        "disconnected_anchors": 0,
+        "edge_bends": 12,
+        "total_edge_length": 1814.48,
+        "diagram_area": 269880,
+        "execution_ms": 26.885,
+        "semantic_preservation": true,
+        "render_ms": 0.846,
+        "pipeline_ms": 36.939
+      }
+    },
+    {
+      "case": "cycle",
+      "generate_median_ms": 10.819,
+      "render_median_ms": 0.414,
+      "svg_bytes": 4540,
+      "quality": {
+        "node_overlaps": 0,
+        "label_collisions": 0,
+        "edge_crossings": 0,
+        "label_path_intersections": 0,
+        "broken_paths": 0,
+        "edge_node_intersections": 0,
+        "edge_overlap_length": 0.0,
+        "disconnected_anchors": 0,
+        "edge_bends": 2,
+        "total_edge_length": 368.0,
+        "diagram_area": 131058.96,
+        "execution_ms": 5.81,
+        "semantic_preservation": true,
+        "render_ms": 0.429,
+        "pipeline_ms": 10.81
+      }
+    },
+    {
+      "case": "self-loop",
+      "generate_median_ms": 6.09,
+      "render_median_ms": 0.297,
+      "svg_bytes": 3215,
+      "quality": {
+        "node_overlaps": 0,
+        "label_collisions": 0,
+        "edge_crossings": 0,
+        "label_path_intersections": 0,
+        "broken_paths": 0,
+        "edge_node_intersections": 0,
+        "edge_overlap_length": 0.0,
+        "disconnected_anchors": 0,
+        "edge_bends": 6,
+        "total_edge_length": 276.0,
+        "diagram_area": 52096.0,
+        "execution_ms": 3.415,
+        "semantic_preservation": true,
+        "render_ms": 0.322,
+        "pipeline_ms": 5.994
+      }
+    },
+    {
+      "case": "bidirectional",
+      "generate_median_ms": 10.31,
+      "render_median_ms": 0.425,
+      "svg_bytes": 4680,
+      "quality": {
+        "node_overlaps": 0,
+        "label_collisions": 0,
+        "edge_crossings": 0,
+        "label_path_intersections": 1,
+        "broken_paths": 0,
+        "edge_node_intersections": 0,
+        "edge_overlap_length": 0.0,
+        "disconnected_anchors": 0,
+        "edge_bends": 0,
+        "total_edge_length": 240.0,
+        "diagram_area": 81061.92,
+        "execution_ms": 6.347,
+        "semantic_preservation": true,
+        "render_ms": 0.425,
+        "pipeline_ms": 10.076
+      }
+    },
+    {
+      "case": "multilingual",
+      "generate_median_ms": 4.259,
+      "render_median_ms": 0.3,
+      "svg_bytes": 2768,
+      "quality": {
+        "node_overlaps": 0,
+        "label_collisions": 0,
+        "edge_crossings": 0,
+        "label_path_intersections": 0,
+        "broken_paths": 0,
+        "edge_node_intersections": 0,
+        "edge_overlap_length": 0.0,
+        "disconnected_anchors": 0,
+        "edge_bends": 0,
+        "total_edge_length": 64.0,
+        "diagram_area": 106684.0,
+        "execution_ms": 1.201,
+        "semantic_preservation": true,
+        "render_ms": 0.298,
+        "pipeline_ms": 3.083
+      }
+    },
+    {
+      "case": "synthetic-12",
+      "generate_median_ms": 43.284,
+      "render_median_ms": 1.065,
+      "svg_bytes": 12470,
+      "quality": {
+        "node_overlaps": 0,
+        "label_collisions": 0,
+        "edge_crossings": 0,
+        "label_path_intersections": 0,
+        "broken_paths": 0,
+        "edge_node_intersections": 0,
+        "edge_overlap_length": 0.0,
+        "disconnected_anchors": 0,
+        "edge_bends": 4,
+        "total_edge_length": 1720.0,
+        "diagram_area": 294816.0,
+        "execution_ms": 29.962,
+        "semantic_preservation": true,
+        "render_ms": 1.106,
+        "pipeline_ms": 41.733
+      }
+    },
+    {
+      "case": "synthetic-28",
+      "generate_median_ms": 205.82,
+      "render_median_ms": 2.495,
+      "svg_bytes": 29066,
+      "quality": {
+        "node_overlaps": 0,
+        "label_collisions": 0,
+        "edge_crossings": 0,
+        "label_path_intersections": 0,
+        "broken_paths": 0,
+        "edge_node_intersections": 0,
+        "edge_overlap_length": 0.0,
+        "disconnected_anchors": 0,
+        "edge_bends": 10,
+        "total_edge_length": 4268.0,
+        "diagram_area": 683168.0,
+        "execution_ms": 205.415,
+        "semantic_preservation": true,
+        "render_ms": 2.524,
+        "pipeline_ms": 234.81
+      }
+    },
+    {
+      "case": "synthetic-48",
+      "generate_median_ms": 514.277,
+      "render_median_ms": 4.082,
+      "svg_bytes": 49950,
+      "quality": {
+        "node_overlaps": 0,
+        "label_collisions": 0,
+        "edge_crossings": 0,
+        "label_path_intersections": 0,
+        "broken_paths": 0,
+        "edge_node_intersections": 0,
+        "edge_overlap_length": 0.0,
+        "disconnected_anchors": 0,
+        "edge_bends": 18,
+        "total_edge_length": 7580.0,
+        "diagram_area": 1168608.0,
+        "execution_ms": 466.617,
+        "semantic_preservation": true,
+        "render_ms": 7.846,
+        "pipeline_ms": 514.259
+      }
+    },
+    {
+      "case": "depth-5",
+      "generate_median_ms": 6.242,
+      "render_median_ms": 0.732,
+      "svg_bytes": 4308,
+      "quality": {
+        "node_overlaps": 0,
+        "label_collisions": 0,
+        "edge_crossings": 0,
+        "label_path_intersections": 0,
+        "broken_paths": 0,
+        "edge_node_intersections": 0,
+        "edge_overlap_length": 0.0,
+        "disconnected_anchors": 0,
+        "edge_bends": 0,
+        "total_edge_length": 0.0,
+        "diagram_area": 366080,
+        "execution_ms": 0.649,
+        "semantic_preservation": true,
+        "render_ms": 0.806,
+        "pipeline_ms": 8.081
+      }
+    },
+    {
+      "case": "submachine-internal",
+      "generate_median_ms": 34.875,
+      "render_median_ms": 1.157,
+      "svg_bytes": 7348,
+      "quality": {
+        "node_overlaps": 0,
+        "label_collisions": 0,
+        "edge_crossings": 2,
+        "label_path_intersections": 2,
+        "broken_paths": 0,
+        "edge_node_intersections": 0,
+        "edge_overlap_length": 16.0,
+        "disconnected_anchors": 0,
+        "edge_bends": 8,
+        "total_edge_length": 732.945,
+        "diagram_area": 292834.88,
+        "execution_ms": 20.888,
+        "semantic_preservation": true,
+        "render_ms": 1.176,
+        "pipeline_ms": 34.859
+      }
+    }
+  ],
+  "incremental": [
+    {
+      "case": "linear",
+      "scenario": "rename one state in a saved layout translated by (100,80)",
+      "full_median_ms": 10.295,
+      "incremental_median_ms": 16.62,
+      "full_node_displacement": 512.25,
+      "incremental_node_displacement": 0.0,
+      "affected_edges": 0,
+      "total_edges": 3,
+      "fallback": false,
+      "locked_id": "vertex-1",
+      "full_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      },
+      "incremental_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      }
+    },
+    {
+      "case": "nested",
+      "scenario": "rename one state in a saved layout translated by (100,80)",
+      "full_median_ms": 42.223,
+      "incremental_median_ms": 48.777,
+      "full_node_displacement": 1664.812,
+      "incremental_node_displacement": 0.0,
+      "affected_edges": 0,
+      "total_edges": 12,
+      "fallback": false,
+      "locked_id": "vertex-1",
+      "full_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      },
+      "incremental_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      }
+    },
+    {
+      "case": "orthogonal",
+      "scenario": "rename one state in a saved layout translated by (100,80)",
+      "full_median_ms": 35.311,
+      "incremental_median_ms": 44.379,
+      "full_node_displacement": 1408.687,
+      "incremental_node_displacement": 0.0,
+      "affected_edges": 0,
+      "total_edges": 10,
+      "fallback": false,
+      "locked_id": "vertex-1",
+      "full_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      },
+      "incremental_quality": {
+        "node_overlaps": 0,
+        "disconnected_anchors": 0,
+        "edge_node_intersections": 0,
+        "broken_paths": 0
+      }
+    }
+  ]
+}

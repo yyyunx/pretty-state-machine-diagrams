@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- 明確 SMD Adapter、外部 Converter 阻塞診斷、7 組可執行 Golden Fixtures、Mock Source Map、UML context 警告及模型增量更新已整合。
+- SVG 使用開放式轉移箭頭，Renderer 可指定 `marker_id` 以隔離同頁圖件，未知符號種類明確報錯。
+- 只改葉節點 State 名稱且框內可容納時，保留既有路徑；其他修改繼續走原交易驗證。來源定位按模型版本建立 ownership 索引。
+- 固定 D/E/F 來源版本與授權查核，公開完整 14 案例結果及共同平面範圍的瀏覽器量測，保留退步及未決項目。
+
 - 模型支援明確的 Submachine State 參照，以及獨立於區域連線的 Internal Transition。既有 SMD 與 Layout JSON 可直接讀取。
 - 編輯器可更新子機器參照與內部轉移，並以原有的 Undo、Redo 和工作區保存操作結果。
 - 課堂 SVG 可從現成 Model + Layout 或自動排版輸出，以白底、純黑線及文字繪製。

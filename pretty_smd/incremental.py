@@ -1,12 +1,50 @@
 """Update an SMD model through the existing atomic editor and local router."""
 
 from dataclasses import asdict
+from copy import deepcopy
 from time import perf_counter
 
 from src.layout.editor import validate_locks, validate_scene
 from src.layout.engine import LayoutError, LayoutOptions
 from .pipeline import InputError, generate, prepare_model
-from .transactions import transaction
+from .transactions import fit_text, transaction
+from src.renderer import render
+
+
+def _rename_layout(previous_model, previous_layout, model, timeout):
+    """Reuse routes only when leaf-state names change and every box still fits."""
+    old, new = deepcopy(previous_model), deepcopy(model)
+    changed = []
+    def strip(region, collect):
+        for vertex in region["vertices"]:
+            if vertex["kind"] == "state":
+                collect[vertex["id"]] = vertex.pop("displayName", None)
+            for child in vertex.get("regions", ()):
+                strip(child, collect)
+    before, after = {}, {}
+    for region in old["regions"]:
+        strip(region, before)
+    for region in new["regions"]:
+        strip(region, after)
+    if old != new or before == after:
+        return None
+    changed = [key for key in after if before[key] != after[key]]
+    geometry = deepcopy(previous_layout)
+    pending = list(model["regions"])
+    try:
+        while pending:
+            region = pending.pop()
+            for vertex in region["vertices"]:
+                pending.extend(vertex.get("regions", ()))
+                if vertex["id"] in changed:
+                    fit_text(vertex, geometry["nodes"][vertex["id"]], explicit=True)
+        quality = validate_scene(model, geometry, timeout=timeout)
+    except (InputError, LayoutError):
+        return None
+    return {"model": model, "layout": geometry, "svg": render(model, geometry),
+            "quality": quality, "diagnostics": [],
+            "edit": {"affected": 0, "changed": sorted(changed), "fullLayout": False,
+                     "strategy": "rename-only"}}
 
 
 def update_model(previous_model, previous_layout, model, *, locked=None, options=None,
@@ -14,15 +52,19 @@ def update_model(previous_model, previous_layout, model, *, locked=None, options
     """Preserve saved geometry for a model revision, with an explicit full-layout fallback."""
     started = perf_counter()
     previous_model, _ = prepare_model(previous_model, input_format="smd")
-    model, _ = prepare_model(model, input_format="smd")
+    model, warnings = prepare_model(model, input_format="smd")
     options = options or LayoutOptions()
     locked = {} if locked is None else locked
     validate_scene(previous_model, previous_layout, timeout=timeout)
     validate_locks(previous_layout, locked)
     try:
-        result = transaction(previous_model, previous_layout, [
-            {"type": "replaceModel", "model": model},
-        ], options=options, locked=locked, timeout=timeout)
+        result = _rename_layout(previous_model, previous_layout, model, timeout)
+        if result is None:
+            result = transaction(previous_model, previous_layout, [
+                {"type": "replaceModel", "model": model},
+            ], options=options, locked=locked, timeout=timeout)
+        else:
+            result["diagnostics"] = [asdict(item) for item in warnings]
         result["edit"]["fallback"] = False
     except (InputError, LayoutError) as error:
         if locked or not allow_fallback:

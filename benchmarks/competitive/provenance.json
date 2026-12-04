@@ -1,0 +1,14 @@
+{
+  "F_before": "d8ed2422c36f50382bb476e377fb7b01d720917c",
+  "F_main_before": "b2c5432e1540160a305f31ec542719ba9d22529a",
+  "D": "08c5c43de93e107c8ac62381b527b637e3540752",
+  "E": "4a4e5ad09670e1d1d577273c15ac5e9fec49cb35",
+  "note": "F-before is the locally validated six-PR integration candidate; formal main integration is ongoing.",
+  "after_source_sha256": {
+    "src/renderer/renderer.py": "22528185b2063d2bbbebee490b49a812a2cc4c5687612741987a41d8292d2779",
+    "pretty_smd/incremental.py": "b6fc4b2d23b2bf37f17cbf491e4ef96cc4a61822c4f72c4aa177ffbc52dcde58",
+    "pretty_smd/static/source-map.js": "3f2e816f4d1cd38ce55b64b9b300bcdf68cbc3d333b76aa324ebce647de0cf58",
+    "pretty_smd/static/app.js": "8ba906d3afa1a2997808a5179f8a9cc3b25709152580bfffc25b28408765da80"
+  },
+  "license": "No LICENSE/COPYING/reuse grant found in D/E inspected trees. No D/E source copied into F."
+}

@@ -6,3 +6,4 @@
 - 以 `id` 作為內部引用。只有原始資料明確命名的元素可帶 `displayName`。保留原始轉移資訊及每一層區域，語意疑義以 `groupctl ask` 留下問題。
 - 完成階段性變更後測試、提交、推送自己的開發分支並開 PR。所有日常變更透過審查合併至 `main`。
 - 協作事件透過 [`groupctl`](docs/COLLABORATION.md) 發布，保留任務確認、介面決策、問題、測試與 PR 的對應。勿改寫已發布事件或用他人身分回覆。
+- 跨 Repository 比較須固定 SHA、先審查外部程式及授權；無重用授權不得複製原始碼。相同案例保留退步、持平與 N/A，區分 Mock、正式 PA、原生及瀏覽器計時。重跑入口見 [Benchmark Report](benchmarks/competitive/REPORT.md)。

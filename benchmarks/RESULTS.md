@@ -1,5 +1,7 @@
 # Phase 3 排版品質比較
 
+最新 [Competitive Base 比較](competitive/REPORT.md) 保留 Phase 2 整合後的 F 前後基線、D/E 共同平面 Renderer 量測、授權界線及全部退步結果。以下歷史 Phase 3 結果繼續保存。
+
 13 組案例、每個引擎各跑三次。兩個引擎共用相同的經驗證模型、現在的 Renderer 及品質計算。原始整合版另保存在 [baseline](baseline/) 供圖層差異比較。測試環境為 Windows、CPython 3.13.12；時間會隨機器負載與 Python 版本變化。
 
 ~~~sh

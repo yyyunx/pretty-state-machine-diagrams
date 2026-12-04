@@ -28,6 +28,27 @@ class IncrementalModelTests(TestCase):
         self.assertEqual(result["layout"]["nodes"]["a"], original.layout["nodes"]["a"])
         self.assertEqual(original.layout, before)
         self.assertEqual(original.model["regions"][0]["vertices"][1]["displayName"], "B")
+        self.assertEqual(result["edit"]["strategy"], "rename-only")
+        self.assertEqual(result["edit"]["affected"], 0)
+        self.assertEqual(result["layout"]["edges"], original.layout["edges"])
+
+    def test_rename_that_needs_growth_uses_existing_transaction(self):
+        original = scene()
+        changed = deepcopy(original.model)
+        changed["regions"][0]["vertices"][1]["displayName"] = "A much longer state name requiring a wider box"
+        result = update_model(original.model, original.layout, changed)
+        self.assertNotEqual(result["edit"].get("strategy"), "rename-only")
+        self.assertGreater(result["layout"]["nodes"]["b"]["bounds"]["width"],
+                           original.layout["nodes"]["b"]["bounds"]["width"])
+
+    def test_rename_does_not_swallow_other_semantic_changes(self):
+        original = scene()
+        changed = deepcopy(original.model)
+        changed["regions"][0]["vertices"][1]["displayName"] = "C"
+        changed["regions"][0]["transitions"][0]["effect"] = "work()"
+        result = update_model(original.model, original.layout, changed)
+        self.assertNotEqual(result["edit"].get("strategy"), "rename-only")
+        self.assertIn("work()", result["svg"])
 
     def test_fallback_is_explicit_and_never_ignores_locks(self):
         original = scene()

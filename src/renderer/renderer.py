@@ -8,6 +8,7 @@ from __future__ import annotations
 import html
 import json
 import math
+import re
 from numbers import Real
 from pathlib import Path
 from typing import Any
@@ -66,6 +67,13 @@ def _index_model(model: dict) -> tuple[dict, dict, dict]:
         regions[region["id"]] = region
         for vertex in region.get("vertices", []):
             unique(vertex.get("id"), "vertex")
+            if vertex.get("kind") not in {"state", "composite", "submachine", "pseudostate", "final"}:
+                raise RenderError(f"unsupported vertex kind: {vertex.get('kind')!r}")
+            if vertex.get("kind") == "pseudostate" and vertex.get("pseudostateKind") not in {
+                "initial", "choice", "junction", "fork", "join", "shallowHistory", "deepHistory",
+                "entryPoint", "exitPoint", "terminate",
+            }:
+                raise RenderError(f"unsupported pseudostate kind: {vertex.get('pseudostateKind')!r}")
             vertices[vertex["id"]] = vertex
             for transition in vertex.get("internalTransitions", []):
                 unique(transition.get("id"), "internal transition")
@@ -157,11 +165,12 @@ def validate_pair(model: dict, layout: dict, *, strict_boundary: bool = False) -
 
 
 class _SVG:
-    def __init__(self, model: dict, layout: dict, *, teacher: bool):
+    def __init__(self, model: dict, layout: dict, *, teacher: bool, marker_id: str):
         self.model, self.layout = model, layout
         self.vertices, self.regions, self.transitions = _index_model(model)
         self.out: list[str] = []
         self.teacher = teacher
+        self.marker_id = marker_id
 
     def ink(self, color: str) -> str:
         return "#000" if self.teacher and color.startswith("#") else color
@@ -225,7 +234,7 @@ class _SVG:
         for edge_id in self.transitions:
             points = self.layout["edges"][edge_id]["points"]
             coords = " ".join(f'{float(p["x"]):g},{float(p["y"]):g}' for p in points)
-            self.add(f'<polyline data-edge-id="{_esc(edge_id)}"{focus} points="{coords}" fill="none" stroke="{self.ink("#303840")}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>')
+            self.add(f'<polyline data-edge-id="{_esc(edge_id)}"{focus} points="{coords}" fill="none" stroke="{self.ink("#303840")}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#{self.marker_id})"/>')
 
     def edge_labels(self):
         for edge_id, edge in self.transitions.items():
@@ -332,7 +341,7 @@ class _SVG:
         self.add('<?xml version="1.0" encoding="UTF-8"?>')
         self.add(f'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UML State Machine Diagram" viewBox="{vx:g} {vy:g} {vw:g} {vh:g}" width="{vw:g}" height="{vh:g}">')
         self.add('<title>UML State Machine Diagram</title><desc>Generated from an SMD model and layout data.</desc>')
-        self.add(f'<defs><marker id="arrow" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L9,3.5 L0,7 Z" fill="{self.ink("#303840")}"/></marker></defs>')
+        self.add(f'<defs><marker id="{self.marker_id}" markerWidth="10" markerHeight="9" refX="9" refY="4.5" orient="auto" markerUnits="strokeWidth"><path d="M1,1 L9,4.5 L1,8" fill="none" stroke="{self.ink("#303840")}" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>')
         if self.teacher:
             self.rect(vx, vy, vw, vh, stroke="none", sw=0)
         else:
@@ -353,11 +362,14 @@ class _SVG:
         return "\n".join(self.out)
 
 
-def render(model: dict, layout: dict, *, teacher: bool = False, strict_boundary: bool = False) -> str:
+def render(model: dict, layout: dict, *, teacher: bool = False, strict_boundary: bool = False,
+           marker_id: str = "arrow") -> str:
     """Render a complete, standalone SVG string from a paired model and layout."""
+    if not isinstance(marker_id, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.-]*", marker_id):
+        raise RenderError("marker_id must be a simple SVG identifier")
     if strict_boundary:
         validate_pair(model, layout, strict_boundary=True)
-    return _SVG(model, layout, teacher=teacher).build()
+    return _SVG(model, layout, teacher=teacher, marker_id=marker_id).build()
 
 
 def render_files(model_path: str | Path, layout_path: str | Path, output_path: str | Path,

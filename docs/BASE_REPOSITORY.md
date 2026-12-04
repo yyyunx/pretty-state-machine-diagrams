@@ -12,3 +12,5 @@
 main 禁止直接 Push、Force Push 和刪除。groupctl 若產生需要提交的候選或證據檔案，也須透過 PR 納入受保護 main。正式 FINAL 確認由實際操作的人類完成。
 
 [完整協作命令](COLLABORATION.md) · [共同介面](INTERFACE.md)
+
+可立即接入的明確 SMD 範例見 [Resolved Handoff](RESOLVED_HANDOFF.md)，共同回歸執行 `python -m tests.integration.golden`。來源 UI 先用明確標記的 [Mock Source Map](MOCK_SOURCE_MAPPING.md)；不可將它當成 R/S 已確認的 source span。UML／增量修改需保留原生、Browser 與 Teacher SVG 測試。[本輪架構與比較證據](FINAL_ACCEPTANCE.md#competitive-base-評估)

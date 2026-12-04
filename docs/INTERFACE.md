@@ -27,6 +27,6 @@ Schema 採 JSON Schema Draft 2020-12。資料使用 UTF-8，版本欄位為 `0.1
 | --- | --- | --- |
 | Semantic Model | 待確認的 Converter 輸出 | [SMD Model JSON](../schemas/smd-model.schema.json) |
 | Layout Engine | SMD Model JSON | [Layout Data JSON](../schemas/layout.schema.json) |
-| Renderer | 同一份 SMD Model JSON 與 Layout Data JSON | UML 圖形，輸出格式待確認 |
+| Renderer | 同一份 SMD Model JSON 與 Layout Data JSON | SVG；`render(..., teacher=False, strict_boundary=False, marker_id="arrow")` |
 
-先做 Schema 驗證，再做跨檔驗證。 `tests/integration/test_contracts.py` 檢查全域唯一 ID、轉移端點和 Layout 索引覆蓋，並測試兩組共用 Mock。正式語意、視覺驗收和 API 簽章留待後續 PR 確認。
+先做 Schema 驗證，再做跨檔驗證。 `tests/integration/test_contracts.py` 檢查全域唯一 ID、轉移端點和 Layout 索引覆蓋。現有 API、Mock 及 SMD Golden Fixtures 可直接重跑，正式 PA 映射與來源契約仍待跨組確認。同頁嵌入多個 SVG 時由呼叫端給每個圖件不同的 `marker_id`；預設值保持可重現輸出。可接受 ASCII 字母／底線開頭，後續字母、數字、底線、點及連字號。
