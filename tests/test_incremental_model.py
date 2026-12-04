@@ -31,6 +31,8 @@ class IncrementalModelTests(TestCase):
         self.assertEqual(result["edit"]["strategy"], "rename-only")
         self.assertEqual(result["edit"]["affected"], 0)
         self.assertEqual(result["layout"]["edges"], original.layout["edges"])
+        self.assertEqual(result["provenance"], {})
+        self.assertEqual(result["created"], [])
 
     def test_rename_that_needs_growth_uses_existing_transaction(self):
         original = scene()

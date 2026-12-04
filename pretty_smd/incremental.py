@@ -42,7 +42,7 @@ def _rename_layout(previous_model, previous_layout, model, timeout):
     except (InputError, LayoutError):
         return None
     return {"model": model, "layout": geometry, "svg": render(model, geometry),
-            "quality": quality, "diagnostics": [],
+            "quality": quality, "diagnostics": [], "provenance": {}, "created": [],
             "edit": {"affected": 0, "changed": sorted(changed), "fullLayout": False,
                      "strategy": "rename-only"}}
 
