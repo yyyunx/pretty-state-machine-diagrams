@@ -61,4 +61,4 @@ python -m tests.integration.golden
 
 ## CI runner 可重現性
 
-最後整合時，GitHub 的 macOS ARM64 runner 容量不足，macOS 打包 job 在兩次嘗試均未取得 runner 即取消。改用官方 [macOS 26 Intel image](https://github.com/actions/runner-images#available-images)，維持 macOS 26、原生 Safari、原有測試命令、所有必要 check 名稱與分支保護。Ubuntu／Windows 不變。最終 macOS CI 的架構為 x64，不據此宣稱 Apple Silicon 原生套件已重新驗收；產品程式及效能量測來源未因 runner 修正改變。
+最後整合時，GitHub 的 macOS ARM64 runner 容量不足，macOS 打包 job 在兩次嘗試均未取得 runner 即取消。打包改用官方 [macOS 26 Intel image](https://github.com/actions/runner-images#available-images)，保留 macOS 26、原有命令、所有必要 check 名稱與分支保護，並已實際通過。Ubuntu／Windows 不變。原生 Safari 曾試跑 Intel image，但 Safari 26.6 兩次在建立 WebDriver session 前發生 RWIApplication 啟動逾時，尚未載入產品；[失敗紀錄](https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47361889067) 保留，不算成網站驗收成功。Safari 因此沿用已通過的 ARM image 及完整驗收條件。最終原生 macOS 套件打包為 x64；不據此宣稱 Apple Silicon 套件打包已重新驗收。產品程式及效能量測來源未因 runner 修正改變。

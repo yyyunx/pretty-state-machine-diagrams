@@ -80,8 +80,8 @@ jobs:
   safari:
     name: Apple Safari (native capability check)
     needs: browser-site
-    # macOS 26, native Safari and unchanged checks; avoid the saturated ARM pool.
-    runs-on: macos-26-intel
+    # Native Safari sessions work on the ARM image; Intel Safari 26.6 failed RWI startup.
+    runs-on: macos-latest
     timeout-minutes: 8
     continue-on-error: true
     permissions:
