@@ -1,0 +1,71 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T175515Z-yyyunx-8fb4e3d68e",
+  "event_type": "final_result",
+  "group_id": "F",
+  "person_id": "yyyunx",
+  "created_at": "2026-12-04T17:55:15.869287Z",
+  "related_events": [
+    "E-20261204T154510Z-yyyunx-e6f1e1c970"
+  ],
+  "canonical_commit": "7f0b3cae9774cb4ff94d58eaca096a8959042279",
+  "final_report_path": ".group/final/final_report.md",
+  "test_evidence": [
+    "E-20261204T154510Z-yyyunx-8686c60e4f"
+  ],
+  "known_limitations": [
+    "Issues #15 and #17 retain pending cross-group contract/Golden confirmation; #16 official Converter and #18 official source spans remain unresolved.",
+    "Official R/S Converter handoff and unresolved PA semantics remain external dependencies.",
+    "No human FINAL approval or cross-group consensus is asserted.",
+    "Candidate metadata is published on a personal branch to preserve main PR protection."
+  ],
+  "initiated_by": "yyyunx",
+  "human_confirmation": {
+    "candidate_id": "E-20261204T154510Z-yyyunx-e6f1e1c970",
+    "canonical_commit": "7f0b3cae9774cb4ff94d58eaca096a8959042279",
+    "report_sha256": "77497f3bf5a5688f7005deba6d12b18286aad74c34b38cddeed079b9e7b6d4e2",
+    "confirmed_by": "yyyunx",
+    "kind": "interactive_human_attestation",
+    "confirmed_at": "2026-12-04T17:55:10.546614Z",
+    "statement": "Operator explicitly confirmed the displayed candidate and report hash."
+  },
+  "evidence_mode": "real",
+  "validated_events": [
+    "E-20261127T070133Z-yyyunx-7055482405",
+    "E-20261127T070204Z-yyyunx-8fe51f5868",
+    "E-20261127T070758Z-yyyunx-f47a176b62",
+    "E-20261127T070805Z-yyyunx-9255dcdfa5",
+    "E-20261127T071323Z-yyyunx-2637bb8afe",
+    "E-20261127T071645Z-yyyunx-cdb643ba91",
+    "E-20261127T072016Z-yyyunx-a3994c1143",
+    "E-20261127T072341Z-yyyunx-2312c0b35f",
+    "E-20261127T073053Z-yyyunx-2062c0bb29",
+    "E-20261127T074654Z-yyyunx-1340b26469",
+    "E-20261127T074703Z-yyyunx-f1db5cc688",
+    "E-20261127T074917Z-yyyunx-cbfad4b9f8",
+    "E-20261127T075936Z-yyyunx-4c2ac48f19",
+    "E-20261127T172531Z-yyyunx-850efd780c",
+    "E-20261128T155807Z-yyyunx-4fa143b32c",
+    "E-20261128T170138Z-yyyunx-7cc46722c7",
+    "E-20261129T161910Z-yyyunx-9e4358829a",
+    "E-20261130T082937Z-yyyunx-ced20f04f0",
+    "E-20261130T141728Z-yyyunx-3d51e06352",
+    "E-20261202T181552Z-yyyunx-94bf3180f8",
+    "E-20261204T070242Z-yyyunx-01db3a2447",
+    "E-20261204T070819Z-yyyunx-20358f9fbe",
+    "E-20261204T070955Z-yyyunx-cc65af7193",
+    "E-20261204T071009Z-yyyunx-5d6380192b",
+    "E-20261204T074518Z-yyyunx-cf90b91d9c",
+    "E-20261204T074731Z-yyyunx-41a1ba9452",
+    "E-20261204T084236Z-yyyunx-7caa7f76ad",
+    "E-20261204T084236Z-yyyunx-f387a4ce54",
+    "E-20261204T085100Z-yyyunx-fe04fddf3b",
+    "E-20261204T100902Z-yyyunx-baac595230",
+    "E-20261204T100919Z-yyyunx-640fb36cfb",
+    "E-20261204T140240Z-yyyunx-d0b56aa0e2",
+    "E-20261204T153453Z-yyyunx-f7c9dc0d12",
+    "E-20261204T154510Z-yyyunx-8686c60e4f",
+    "E-20261204T154510Z-yyyunx-e6f1e1c970",
+    "E-20261204T154911Z-yyyunx-e5da91573d"
+  ]
+}
