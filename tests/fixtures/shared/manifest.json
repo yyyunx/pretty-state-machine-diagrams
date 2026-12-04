@@ -174,6 +174,52 @@
         "#15",
         "#17"
       ]
+    },
+    {
+      "id": "submachine-internal-smd",
+      "status": "smd-regression",
+      "schemaVersion": "0.1.0-draft",
+      "grammarVersion": null,
+      "file": "submachine-internal-smd.json",
+      "sha256": "00e6924cccb89cc8d41246601ebac5f462cce9e49a29f760688eba1e90ad62b0",
+      "layoutOptions": {
+        "direction": "horizontal"
+      },
+      "source": {
+        "commit": "b2c5432e1540160a305f31ec542719ba9d22529a",
+        "path": "examples/submachine-internal.smd.json",
+        "derivation": "Exact copy"
+      },
+      "review": {
+        "baseline": "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/12",
+        "sharedContract": "pending",
+        "tracking": [
+          "#17"
+        ]
+      }
+    },
+    {
+      "id": "anonymous-nested-smd",
+      "status": "smd-regression",
+      "schemaVersion": "0.1.0-draft",
+      "grammarVersion": null,
+      "file": "anonymous-nested-smd.json",
+      "sha256": "8bee38098fdfeb82e8a33fcb1b4d35dd84e0fa3b2ed89518680947f7ffefee27",
+      "layoutOptions": {
+        "direction": "horizontal"
+      },
+      "source": {
+        "commit": "b2c5432e1540160a305f31ec542719ba9d22529a",
+        "path": "examples/submachine-internal.smd.json",
+        "derivation": "Names omitted"
+      },
+      "review": {
+        "baseline": "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/12",
+        "sharedContract": "pending",
+        "tracking": [
+          "#17"
+        ]
+      }
     }
   ]
 }
