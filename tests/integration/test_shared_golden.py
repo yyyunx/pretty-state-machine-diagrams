@@ -16,14 +16,14 @@ class SharedGoldenTests(TestCase):
 
     def test_explicit_mock_regressions(self):
         for case in self.cases:
-            if case["status"] in ("mock-regression", "mock-diagnostic"):
+            if case["status"] in ("mock-regression", "mock-diagnostic", "smd-regression"):
                 with self.subTest(case=case["id"]):
                     run_case(case)
 
     def test_pending_cases_require_owner_and_reason(self):
         self.assertEqual(manifest()["contractStatus"], "proposal-awaiting-cross-group-confirmation")
         for case in self.cases:
-            self.assertIn(case["status"], ("pending", "mock-regression", "mock-diagnostic"))
+            self.assertIn(case["status"], ("pending", "mock-regression", "mock-diagnostic", "smd-regression"))
             if case["status"] == "pending":
                 self.assertTrue(case["owner"])
                 self.assertTrue(case["reason"])
