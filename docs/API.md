@@ -18,6 +18,17 @@ except ModelError as error:
 - Adapter 自有診斷可用 `ModelError` 附上 `Diagnostic`。JSON、輸入限制及未注入 Adapter 的 `pa` 模式會拋出 `InputError`。路由無解會拋出帶轉移 ID 的 `LayoutError`。
 - `LayoutOptions` 預設水平，接受 vertical，亦接受 `node_spacing=48`、`layer_spacing=64`、`region_padding=24`、`edge_clearance=8`、`crossing_penalty=85`、`bend_penalty=22`、`label_clearance=8` 的個別調整。Legacy 使用原有預設放置與路由。
 
+## 課堂黑白 SVG
+
+~~~python
+from pretty_smd import generate, render
+
+svg = render(model, layout, teacher=True)   # 已有合法的 Model + Layout
+svg = generate(model, teacher=True).svg     # 使用現有自動排版
+~~~
+
+CLI 自動排版用 `pretty-smd generate MODEL --teacher --output diagram.svg`。採用外部座標時用 `python -m src.renderer MODEL LAYOUT diagram.svg --teacher`。兩個入口使用相同 SVG Renderer。
+
 ## Converter Adapter
 
 介面為 `adapt(source) -> Model`。由呼叫端建立 Adapter，使用 `generate(source, input_format="pa", adapter=adapter)` 注入。Adapter 擁有來源格式解析、Grammar 版本驗證及已解析語意的契約，Python 管線會再建構並驗證模型。至少需傳遞：

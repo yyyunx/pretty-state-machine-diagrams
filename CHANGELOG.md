@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- 模型支援明確的 Submachine State 參照，以及獨立於區域連線的 Internal Transition。既有 SMD 與 Layout JSON 可直接讀取。
+- 編輯器可更新子機器參照與內部轉移，並以原有的 Undo、Redo 和工作區保存操作結果。
+- 課堂 SVG 可從現成 Model + Layout 或自動排版輸出，以白底、純黑線及文字繪製。
+
 ## 0.3.0 Experimental
 
 - Pyodide Web Worker 在瀏覽器執行原有 Python 引擎。支援真實階段進度、取消、逾時重建、JSON 驗證及 PNG 匯出。

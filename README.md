@@ -6,11 +6,13 @@
 
 ## 快速開始
 
-瀏覽器版在 Web Worker 內執行同一個 Python 管線。選擇案例或開啟 SMD／已解析 Mock JSON，即可生成、編輯及匯出 SVG、PNG 和工作區。從 [PR #7 的 CI](https://github.com/yyyunx/pretty-state-machine-diagrams/pull/7/checks) 取得 `install-free-website` 測試產物。正式 Pages 發布狀態及驗收方式見 [部署說明](docs/DEPLOYMENT.md)。
+瀏覽器版在 Web Worker 內執行同一個 Python 管線。選擇案例或開啟 SMD／已解析 Mock JSON，即可生成、編輯及匯出 SVG、PNG 和工作區。[開啟正式網站](https://yyyunx.github.io/pretty-state-machine-diagrams/) · [部署說明](docs/DEPLOYMENT.md)
 
 [瀏覽器操作與架構](docs/BROWSER_RUNTIME.md) · [CLI 與 SDK](docs/API.md) · [Phase 5–7 實測](benchmarks/phase57/REPORT.md)
 
 [課堂快速入門](docs/TEACHER_QUICKSTART.md) · [最終驗收與合併順序](docs/FINAL_INTEGRATION.md) · [Experimental v0.3.0 發行草稿](docs/RELEASE-0.3.0.md)
+
+用 [Submachine 與內部轉移範例](examples/submachine-internal.smd.json) 比對狀態內的轉移文字與外部回邊。匯出選「SVG（課堂黑白版）」可取得完整階層的靜態圖，也可用 CLI 或 Python 傳入現成 Layout。[整合驗收與跨組比較](docs/FINAL_ACCEPTANCE.md)
 
 在預覽區按「找回圖形」可回到完整視野。Ctrl／Cmd＋滾輪或雙指可縮放。畫布支援縮圖、搜尋定位、全螢幕及可調整的面板。 [畫布操作與驗收](docs/CANVAS_VIEWPORT.md)
 

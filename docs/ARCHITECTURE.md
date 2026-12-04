@@ -16,6 +16,8 @@ Semantic Model 擁有階層、狀態、轉移和行為。Layout Engine 以唯讀
 
 ## Converter 確認項目
 
+Submachine State 在 Model 保留外部機器參照。Internal Transition 由 State 擁有，只影響該方框的文字與尺寸。Layout 的路由只使用 Region 的外部 transitions。課堂黑白 SVG 與編輯器使用同一 Renderer，前者可直接讀取外部 Layout。
+
 老師將 Process Algebra Converter 分派給 R、S 組。接手可用的輸出之前，Semantic Model 負責與兩組確認下列資料及實際樣本。
 
 1. 取得可用的 repository、版本、執行方式、輸入文件及輸出格式。

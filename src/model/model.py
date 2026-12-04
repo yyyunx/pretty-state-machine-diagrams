@@ -18,8 +18,9 @@ PathParts = tuple[str | int, ...]
 CHILDREN = {
     "model": (("regions", "region"),),
     "region": (("vertices", "vertex"), ("transitions", "transition")),
-    "vertex": (("regions", "region"),),
+    "vertex": (("regions", "region"), ("internalTransitions", "internal-transition")),
     "transition": (),
+    "internal-transition": (),
 }
 
 

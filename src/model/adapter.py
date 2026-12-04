@@ -42,7 +42,7 @@ def _items(value, path: PathParts, minimum: int) -> list:
 
 
 def _state(value, path: PathParts, state_id: str) -> Model:
-    state = _object(value, path, optional=("kind", "displayName", "behaviors"))
+    state = _object(value, path, optional=("kind", "displayName", "behaviors", "internalTransitions"))
     if state.get("kind", "state") != "state":
         raise ModelError(Diagnostic.at("invalid-input", (*path, "kind"), "Expected an ordinary state."))
     return {"kind": "state", "id": state_id, **state}
@@ -247,7 +247,7 @@ class _ResolvedBehavior:
                 value["backInteraction"], (*path, "backInteraction"),
             )
             return body
-        if kind in ("state", "composite", "pseudostate", "final"):
+        if kind in ("state", "composite", "submachine", "pseudostate", "final"):
             return self.vertex(value, path, region, raw)
         raise ModelError(Diagnostic.at(
             "unsupported-input", (*path, "kind"), f"Unsupported behavior kind {kind!r}.", source_text=raw,
@@ -255,10 +255,12 @@ class _ResolvedBehavior:
 
     def vertex(self, value: Model, path: PathParts, region: Model, raw: str | None) -> _Fragment:
         kind = value["kind"]
-        required = {"composite": ("regions",), "pseudostate": ("pseudostateKind",)}.get(kind, ())
+        required = {
+            "composite": ("regions",), "pseudostate": ("pseudostateKind",), "submachine": ("submachine",),
+        }.get(kind, ())
         optional = ("key", "displayName", "sourceText")
-        if kind in ("state", "composite"):
-            optional += ("behaviors",)
+        if kind in ("state", "composite", "submachine"):
+            optional += ("behaviors", "internalTransitions")
         _object(value, path, required=("kind", *required), optional=optional)
         vertex_id = self.ids.allocate("vertex")
         if "key" in value:
@@ -270,7 +272,7 @@ class _ResolvedBehavior:
                     source_text=raw,
                 ))
             self.symbols[ref.key] = (vertex_id, ref.path)
-        fields = ("displayName", "behaviors", "pseudostateKind")
+        fields = ("displayName", "behaviors", "pseudostateKind", "submachine", "internalTransitions")
         vertex = {"kind": kind, "id": vertex_id, **{field: value[field] for field in fields if field in value}}
         region["vertices"].append(vertex)
         if kind == "composite":

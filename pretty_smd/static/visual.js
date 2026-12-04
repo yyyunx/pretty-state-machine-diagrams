@@ -180,7 +180,8 @@ el("discard-json").addEventListener("click",()=>{
 function formField(label,value,multiline=false) {
   const wrapper=document.createElement("label");
   const captions={displayName:"顯示名稱",entry:"進入行為",exit:"離開行為",do:"持續行為",defer:"延後事件",invariant:"不變條件",
-    triggers:"觸發事件",guard:"守衛條件",effect:"轉移效果",sourceId:"來源 ID",targetId:"目標 ID"};
+    triggers:"觸發事件",guard:"守衛條件",effect:"轉移效果",sourceId:"來源 ID",targetId:"目標 ID",
+    submachineId:"子機器參照 ID",submachineName:"子機器名稱",internalTransitions:"內部轉移（JSON 陣列）"};
   wrapper.textContent=tr(captions[label] || label);
   const input=document.createElement(multiline?"textarea":"input");
   input.name=label; input.value=value || "";
@@ -208,14 +209,19 @@ function openProperties(id) {
       const label=document.createElement("label");label.textContent=tr("偽狀態類型");
       const select=document.createElement("select");select.name="pseudostateKind";
       for (const option of el("component-kind").options)
-        if (!["state","composite","final","transition"].includes(option.value)) select.add(new Option(option.text,option.value));
+        if (!["state","composite","submachine","final","transition"].includes(option.value)) select.add(new Option(option.text,option.value));
       select.value=item.pseudostateKind;label.append(select);fields.append(label);
       select.initialValue=select.value;
     }
-    if (item.kind==="state" || item.kind==="composite") {
+    if (item.kind==="submachine") {
+      formField("submachineId",item.submachine.id);
+      formField("submachineName",item.submachine.displayName);
+    }
+    if (["state","composite","submachine"].includes(item.kind)) {
       for (const name of ["entry","exit","do","defer"])
         formField(name,(item.behaviors?.[name] || []).join("\n"),true);
       formField("invariant",item.behaviors?.invariant,true);
+      formField("internalTransitions",JSON.stringify(item.internalTransitions || [],null,2),true);
     }
   }
   el("inline-editor").hidden=false;
@@ -257,7 +263,24 @@ el("inline-editor").addEventListener("submit",async event=>{
     const name=String(form.get("displayName"));
     if (changed("displayName")) patch.displayName=name.trim() ? name : null;
     if (changed("pseudostateKind")) patch.pseudostateKind=form.get("pseudostateKind");
-    if (inlineTarget.item.kind==="state" || inlineTarget.item.kind==="composite") {
+    if (changed("submachineId") || changed("submachineName")) {
+      patch.submachine={id:form.get("submachineId").trim()};
+      const machineName=form.get("submachineName");
+      if (machineName.trim()) patch.submachine.displayName=machineName;
+    }
+    if (changed("internalTransitions")) {
+      const input=el("property-fields").querySelector('[name="internalTransitions"]');
+      try {
+        const transitions=JSON.parse(input.value || "[]");
+        if (!Array.isArray(transitions)) throw new Error();
+        patch.internalTransitions=transitions.length ? transitions : null;
+      } catch {
+        input.setCustomValidity(tr("請輸入合法的 JSON 陣列。"));
+        input.reportValidity();
+        return;
+      }
+    }
+    if (["state","composite","submachine"].includes(inlineTarget.item.kind)) {
       const behaviors=structuredClone(inlineTarget.item.behaviors || {});
       let dirty=false;
       for (const key of ["entry","exit","do","defer"]) {
@@ -278,6 +301,7 @@ el("inline-editor").addEventListener("submit",async event=>{
   if (!Object.keys(patch).length) {closeProperties();return;}
   if (await commitOperations([{type:"properties",id:inlineTarget.id,patch}])) closeProperties();
 });
+el("inline-editor").addEventListener("input",event=>event.target.setCustomValidity?.(""));
 el("inline-editor").addEventListener("keydown",event=>{
   event.stopPropagation();
   if (event.key==="Escape") { event.preventDefault(); closeProperties(); }
@@ -331,7 +355,7 @@ function refreshVisual() {
   if (!busy && !projection && focused && displayed===current) {
     const {id}=focused;
     if (!focused.edge && current.layout.nodes[id] && !Object.hasOwn(locked,id) &&
-        ["state","composite"].includes(focused.item.kind)) {
+        ["state","composite","submachine"].includes(focused.item.kind)) {
       const {x,y,width:w,height:h}=current.layout.nodes[id].bounds;
       for (const [key,px,py] of [["nw",x,y],["n",x+w/2,y],["ne",x+w,y],["e",x+w,y+h/2],
         ["se",x+w,y+h],["s",x+w/2,y+h],["sw",x,y+h],["w",x,y+h/2]]) {
@@ -588,14 +612,23 @@ async function placeComponent(point) {
     if (!connectSource) {connectSource=found[0];el("tool-status").textContent=tr("請選取目標狀態。");return;}
     await commitOperations([{type:"create",regionId,element:{sourceId:connectSource,targetId:found[0]}}]);
   } else {
-    const element=["state","composite","final"].includes(kind)?{kind}:{kind:"pseudostate",pseudostateKind:kind};
+    const element=["state","composite","submachine","final"].includes(kind)?{kind}:{kind:"pseudostate",pseudostateKind:kind};
+    if (kind==="submachine") element.submachine={id:el("new-submachine-id").value.trim()};
     await commitOperations([{type:"create",regionId,element,...point}]);
   }
   placing=false;connectSource=null;
   el("tool-status").textContent="";
 }
+el("component-kind").addEventListener("change",()=>{
+  el("new-submachine-field").hidden=el("component-kind").value!=="submachine";
+});
 el("add-component").addEventListener("click",()=>{
   if (!current) return;
+  if (el("component-kind").value==="submachine" && !/^\S+$/.test(el("new-submachine-id").value.trim())) {
+    el("tool-status").textContent=tr("請輸入不含空白的子機器參照 ID。");
+    el("new-submachine-id").focus();
+    return;
+  }
   placing=true; connectSource=null;
   el("tool-status").textContent=tr("點選畫布中的放置位置；轉移需要依序選取來源與目標。");
 });
