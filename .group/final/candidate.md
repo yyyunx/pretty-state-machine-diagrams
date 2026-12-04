@@ -19,20 +19,22 @@
 
 
 ## Result
-PR #12 CI passed; merge awaiting required teammate review
+Competitive Base delivered at 7f0b3cae9774cb4ff94d58eaca096a8959042279. PR #22-#28 merged; main CI and Pages live acceptance passed: https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632611 and https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/47365632778 . Deployed wheel SHA-256 7db981722c9cc29ddebb66c85721d6cd58fd1d63c81916ded1f4dd74dec5a074 and four implementation files match canonical main. Fresh clone installation/CLI teacher export passed; canonical main has 126 passing unit tests and 7 Golden PASS / 4 Pending. Comparative data, regressions, D/E source versions and license boundaries are retained in benchmarks/competitive. Machine-readable delivery evidence: [competitive-evidence.json](competitive-evidence.json).
 
 ## Canonical Commit
-d694e5d0bbb0a721ffe303c3bc5ffb8e2aad3e92
+7f0b3cae9774cb4ff94d58eaca096a8959042279
 
 ## Important Changes
 
 ## Validation
-Automated checks passed. Evidence: E-20261204T070955Z-yyyunx-cc65af7193.
+Automated checks passed. Evidence: E-20261204T154510Z-yyyunx-8686c60e4f.
 - ["C:\\Users\\User\\Desktop\\大三上\\ai輔助\\pretty-state-machine-diagrams\\.venv\\Scripts\\python.exe", "-m", "unittest", "discover", "-s", "tests", "-v"]
 
 ## Known Limitations
-PR #12 awaits another member review under docs/COLLABORATION.md; current main does not contain PR #12.
-R/S official converter handoff remains external blocker.
+Issues #15 and #17 retain pending cross-group contract/Golden confirmation; #16 official Converter and #18 official source spans remain unresolved.
+Official R/S Converter handoff and unresolved PA semantics remain external dependencies.
+No human FINAL approval or cross-group consensus is asserted.
+Candidate metadata is published on a personal branch to preserve main PR protection.
 
 ## Unincorporated Changes
 
