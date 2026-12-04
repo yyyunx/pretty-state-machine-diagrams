@@ -168,7 +168,7 @@
       "status": "pending",
       "sourceText": null,
       "owner": "F + affected groups",
-      "reason": "PR #12 is unmerged; shared schema and adapter mapping require affected-member review.",
+      "reason": "PR #12 local UML support is integrated; cross-group schema and adapter mapping still require affected-member confirmation.",
       "grammarVersion": null,
       "tracking": [
         "#15",

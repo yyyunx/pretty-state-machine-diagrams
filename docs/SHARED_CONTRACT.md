@@ -1,6 +1,6 @@
 # 跨組交接契約提案
 
-追蹤 #15、#17。狀態為待受影響成員確認。以 main 的 `c0055fe9b66512c3e4d85f4d868633733a26afe8` 與 `0.1.0-draft` Schema 作為可執行基線。PR #12、#14 目前尚未合併。
+追蹤 #15、#17。狀態為待受影響成員確認。Golden Fixtures 保存原始基線 `c0055fe9b66512c3e4d85f4d868633733a26afe8` 的明確 Mock 與預期模型，整合版本同時保留 PR #12 的 UML 擴充及 `0.1.0-draft` 相容性。Base Repository 加入流程見 [開發流程](BASE_REPOSITORY.md)。
 
 本人確認請回覆 groupctl 問題 `Q-yyyunx-4ec9e632c0`，事件為 `E-20261204T074518Z-yyyunx-cf90b91d9c`。
 
@@ -24,7 +24,7 @@
 | 穩定 ID、階層、匿名元素、轉移 owner 與欄位映射 | R/S + F Semantic Model + Layout／Renderer | 三組範例逐欄對照及本人 groupctl／PR 回覆 |
 | source location | R/S + F Semantic Model | 原始檔、位置單位、行列與範圍是否含尾端、節點／轉移 ID 對照；現行 Model Schema 尚無 source-span 欄位 |
 | loop、ref、seq、完成符號與非法 PA 診斷 | 老師 + R/S | 核定 Grammar 與可觀察行為、錯誤 code／位置；目前為 pending |
-| Submachine 與 Internal Transition | F + 上下游受影響成員 | PR #12 合併、Schema 與 Adapter 映射審查；任意 PA ref 的映射仍待確認 |
+| Submachine 與 Internal Transition | F + 上下游受影響成員 | PR #12 的本地模型與渲染已整合；跨組 Schema 與 Adapter 映射仍需本人確認，任意 PA ref 的映射仍待確認 |
 
 正式 Converter 的固定發布版與足夠的階層輸出仍列 External Blocker。保留既有 Adapter 注入。來源位置可先隨 Converter 原始輸出交付並在 fixture 記錄，新增 Model 欄位前須取得共識。既有 ModelError 提供 code、path、severity、message 及選填 source_text，path 是模型／輸入 JSON pointer。
 
