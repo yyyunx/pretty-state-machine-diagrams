@@ -1,0 +1,17 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261202T181552Z-yyyunx-94bf3180f8",
+  "event_type": "finding",
+  "group_id": "F",
+  "person_id": "yyyunx",
+  "created_at": "2026-12-02T18:15:52.461229Z",
+  "related_events": [],
+  "summary": "本機 Inline Editor 啟動失敗已修正：PR #11／fix/inline-editor-startup-race 提交 9b86157，基底 main 6deb3f7。實際重現 visual.js HTTP 503、visualEditorReady 未定義，根因是閒置 TCP／靜態檔與 Python 運算共用四個名額。現已分離 socket 與四個 API 運算預算，保留過載、CSP、Origin 和時間限制。另修正測試將 load 誤當案例 JSON 已載入的前置條件，加入真實 HTTP 延遲握手驗證，沒有延長 Timeout 或跳過雙擊。98 項測試、兩版 Playwright bundled Chromium、本機完整互動、三平台 wheel、四種瀏覽器與 Safari 能力 CI 全通過；正式 Pages Chromium／Firefox／WebKit 也已實測通過。CI 手動執行在修正分支，deploy 確認跳過，未改動正式部署。PR 已可審查，未自行合併，Schema 及核心排版／語意不變。",
+  "evidence": [
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/11",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/46935907404",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/46935912951",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/46935901967",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/blob/9b86157/docs/INLINE_EDITOR_STARTUP_FIX.md"
+  ]
+}

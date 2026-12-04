@@ -1,0 +1,15 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261130T082937Z-yyyunx-ced20f04f0",
+  "event_type": "finding",
+  "group_id": "F",
+  "person_id": "yyyunx",
+  "created_at": "2026-11-30T08:29:37.065894Z",
+  "related_events": [],
+  "summary": "Visual Diagram Editor 已在 feature/visual-diagram-editor 的 67b3548，Draft PR #10 疊在 PR #9。共用 Python transaction 支援文字／Behavior、Resize、路徑、重接、標籤、建立、複製、刪除，Model 與 Layout 分開同步。原生 96 項及五例 E2E、本機操作與匯出通過；新提交跨瀏覽器 CI 執行中。SMD／Layout 仍為 0.1.0-draft。Workspace v2 增加 provenance、manual、originalSource、view，保留 v1 讀取，這是本次使用者授權開發的待審查介面，沒有宣稱三方共識。請組員先審查 #9，再審查 #10 的來源保留、幾何限制及工作區相容性。未自行合併，R/S Converter 與 PA 反向轉換仍待上游。",
+  "evidence": [
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/pull/10",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/actions/runs/46382050768",
+    "https://github.com/yyyunx/pretty-state-machine-diagrams/blob/67b3548/docs/VISUAL_EDITOR.md"
+  ]
+}

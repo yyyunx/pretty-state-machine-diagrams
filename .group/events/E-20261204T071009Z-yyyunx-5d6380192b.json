@@ -1,0 +1,24 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T071009Z-yyyunx-5d6380192b",
+  "event_type": "final_candidate",
+  "group_id": "F",
+  "person_id": "yyyunx",
+  "created_at": "2026-12-04T07:10:09.103550Z",
+  "related_events": [
+    "E-20261204T070955Z-yyyunx-cc65af7193"
+  ],
+  "canonical_commit": "d694e5d0bbb0a721ffe303c3bc5ffb8e2aad3e92",
+  "candidate_report_path": ".group/final/candidate.md",
+  "test_evidence": [
+    "E-20261204T070955Z-yyyunx-cc65af7193"
+  ],
+  "known_issues": [
+    "PR #12 awaits another member review under docs/COLLABORATION.md; current main does not contain PR #12.",
+    "R/S official converter handoff remains external blocker."
+  ],
+  "report_sha256": "b923a9638c9e61aaf2ca55fc75df37cd4e95594f474462f6f3db77d65b34c21f",
+  "dispositions": {},
+  "human_evidence": [],
+  "evidence_mode": "real"
+}
