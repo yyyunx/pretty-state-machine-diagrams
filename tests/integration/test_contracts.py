@@ -33,6 +33,8 @@ def validate_pair(model, layout):
         for vertex in region["vertices"]:
             register(vertex["id"])
             nodes.add(vertex["id"])
+            for internal in vertex.get("internalTransitions", ()):
+                register(internal["id"])
             for child in vertex.get("regions", []):
                 visit(child)
         for transition in region["transitions"]:
