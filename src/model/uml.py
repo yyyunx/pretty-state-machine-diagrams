@@ -89,9 +89,34 @@ def uml_diagnostics(elements: list[tuple[str, PathParts, Model]]) -> tuple[Diagn
             ))
 
     singletons = set()
+    submachine_names = {}
     for vertex_id, (path, vertex) in vertices.items():
         entering, leaving = incoming[vertex_id], outgoing[vertex_id]
         kind = vertex.get("pseudostateKind")
+        if kind == "initial" and entering:
+            diagnostics.append(Diagnostic.at(
+                "uml-initial-incoming-context", path,
+                "Review an incoming transition to Initial; UML 2.5.1 issue UMLR-848 leaves this ambiguous.",
+                severity="warning",
+            ))
+        if kind in ("entryPoint", "exitPoint") and len(regions[vertex_id]) == 1:
+            diagnostics.append(Diagnostic.at(
+                "uml-boundary-owner-context", path,
+                "A top-level connection point needs StateMachine ownership context from the caller.",
+                severity="warning",
+            ))
+        if vertex["kind"] == "submachine":
+            reference = vertex["submachine"]
+            name = reference.get("displayName")
+            previous = submachine_names.get(reference["id"])
+            if name and previous and name != previous:
+                diagnostics.append(Diagnostic.at(
+                    "uml-submachine-name-conflict", (*path, "submachine"),
+                    "The same external machine ID has conflicting explicit display names.",
+                    severity="warning",
+                ))
+            if name:
+                submachine_names[reference["id"]] = name
         if kind in ("initial", *HISTORY):
             # §14.5.8.6 allows at most one vertex of each of these kinds per Region.
             position = (regions[vertex_id][-1], kind)
